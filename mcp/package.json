@@ -1,0 +1,45 @@
+{
+  "name": "@vpslimits/mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MCP stdio bridge for VPS Limits. Compare hardware ceilings, transfer policies, snapshots and backups.",
+  "keywords": [
+    "vpslimits",
+    "vps",
+    "hosting",
+    "bandwidth",
+    "snapshots",
+    "virtualization",
+    "mcp",
+    "model-context-protocol",
+    "mcp-server"
+  ],
+  "homepage": "https://vpslimits.com/developers",
+  "bugs": {
+    "url": "https://github.com/techbybuild/vpslimits-mcp/issues",
+    "email": "mail@techbybuild.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techbybuild/vpslimits-mcp.git",
+    "directory": "mcp"
+  },
+  "license": "MIT",
+  "author": "Tech by Build <mail@techbybuild.com> (https://techbybuild.com)",
+  "bin": {
+    "vpslimits-mcp": "bin/vpslimits-mcp.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

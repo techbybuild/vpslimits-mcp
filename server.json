@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.techbybuild/vpslimits-mcp",
+  "title": "VPS Limits",
+  "description": "Compare VPS hardware limits and check provider policies with dated sources.",
+  "websiteUrl": "https://vpslimits.com/developers",
+  "repository": {
+    "url": "https://github.com/techbybuild/vpslimits-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://vpslimits.com/mcp"
+    }
+  ]
+}

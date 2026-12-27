@@ -1,0 +1,44 @@
+{
+  "name": "@vpslimits/cli",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Search and compare VPS hardware limits and provider policies from your terminal.",
+  "keywords": [
+    "vpslimits",
+    "vps",
+    "hosting",
+    "bandwidth",
+    "snapshots",
+    "virtualization",
+    "cli",
+    "cli-tool"
+  ],
+  "homepage": "https://vpslimits.com/developers",
+  "bugs": {
+    "url": "https://github.com/techbybuild/vpslimits-mcp/issues",
+    "email": "mail@techbybuild.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techbybuild/vpslimits-mcp.git",
+    "directory": "cli"
+  },
+  "license": "MIT",
+  "author": "Tech by Build <mail@techbybuild.com> (https://techbybuild.com)",
+  "bin": {
+    "vpslimits": "bin/vpslimits.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

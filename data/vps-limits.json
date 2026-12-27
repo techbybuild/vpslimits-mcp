@@ -1,0 +1,4754 @@
+{
+  "name": "VPS Limits",
+  "url": "https://vpslimits.com",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "id": "network-transfer",
+      "description": "Compare monthly VPS transfer allowances, overage charges and speed reductions. Check which regional traffic rules apply to your server.",
+      "name": "Bandwidth",
+      "filter": "Slows after quota",
+      "question": "What happens when a VPS exceeds its traffic limit?",
+      "intro": "Providers can slow your connection, charge for extra traffic or apply different limits by region. Check the rules for the location where you plan to deploy.",
+      "note": "Check how much data you can send before a limit applies. A 1 Gbps port describes speed, not a monthly allowance. A slowdown can interrupt a stream even when the bill stays the same."
+    },
+    {
+      "id": "nested-virtualization",
+      "description": "Check which VPS providers support nested virtualization, which host features you need and when to confirm the server family before ordering.",
+      "name": "Nested VMs",
+      "filter": "Run nested VMs",
+      "question": "Which VPS providers allow nested virtualization?",
+      "intro": "Support for nested virtual machines can depend on the server family and the physical host assigned to your VPS.",
+      "note": "Running a hypervisor inside a virtual server requires the host to expose virtualization features. A KVM label alone tells you only how the provider runs your server."
+    },
+    {
+      "id": "custom-iso",
+      "description": "Compare custom ISO support across VPS providers. See which hosts let you upload installers, require a support request or only accept disk images.",
+      "name": "Custom ISO",
+      "filter": "Boot a custom ISO",
+      "question": "Which VPS providers let you boot a custom ISO?",
+      "intro": "Some hosts let you upload an ISO directly. Others require a support request or accept only disk images.",
+      "note": "An ISO starts an installer. A disk image usually contains an installed system. Check the processor architecture and remote console before replacing the default OS."
+    },
+    {
+      "id": "automatic-backups",
+      "description": "Compare VPS backup schedules, retention periods and fees. Find out which plans include automatic backups and when extra volumes need separate cover.",
+      "name": "Auto backups",
+      "filter": "Backups included",
+      "question": "Which VPS plans include automatic backups?",
+      "intro": "Compare the backup schedule and price. Some plans include recurring backups while others offer them as a paid extra.",
+      "note": "A daily schedule says how often a copy runs. Retention determines how far back you can go. Check attached volumes separately and test a restore before relying on any backup."
+    },
+    {
+      "id": "snapshots",
+      "description": "Check VPS snapshot limits by provider, including how many copies you can keep, when they expire and whether storage costs extra.",
+      "name": "Snapshots",
+      "filter": "Take a snapshot",
+      "question": "How long can you keep a VPS snapshot?",
+      "intro": "Snapshot limits vary by plan. Look for an automatic expiry date, a limit on saved copies and any storage fees.",
+      "note": "A snapshot gives you a point to roll back to before a change. Check whether a second snapshot replaces the first and whether the copy survives deletion of the server."
+    }
+  ],
+  "statuses": {
+    "catalog": "Plan allowance only",
+    "yes": "Available",
+    "conditional": "Conditions apply",
+    "no": "Excluded",
+    "undocumented": "Not specified",
+    "unchecked": "Unchecked",
+    "conflicting": "Conflicting evidence"
+  },
+  "statusMeaning": "Yes and no refer to each topic’s filter. For network-transfer, no means no documented fixed slowdown after quota. Read transfer.consequence for charges, suspension or fair-use rules.",
+  "reviewAfterDays": 90,
+  "policySource": {
+    "url": "https://vpsscouter.com/api/v1/policies",
+    "bundled": false
+  },
+  "methodology": "https://vpslimits.com/methodology",
+  "providers": [
+    {
+      "slug": "a2-hosting",
+      "name": "A2 Hosting",
+      "logo": "/logos/a2hosting.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Fair use",
+          "summary": "Hosting.com’s Kenya and Rwanda unmanaged VPS offers specify unmetered transfer and bursts up to 1 Gbit/s, subject to fair use. The service terms allow discretionary throttling for sustained use at capacity. No fixed post-quota speed is promised.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://hosting.com/en-ke/hosting/vps-hosting/unmanaged/",
+            "https://hosting.com/en-rw/hosting/vps-hosting/unmanaged/",
+            "https://terms.hosting.com/service-terms"
+          ],
+          "transfer": {
+            "scope": "Kenya and Rwanda unmanaged VPS",
+            "allowance": "Unmetered",
+            "window": "No fixed quota",
+            "counted": "Not metered",
+            "pooling": "Unverified",
+            "consequence": "Possible fair-use throttling"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/a2-hosting#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/a2-hosting#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/a2-hosting#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Optional extra",
+          "summary": "hosting.com, formerly A2 Hosting, lists backups as optional on unmanaged VPS plans. Its managed VPS plans include daily backups.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://hosting.com/hosting/vps-hosting/unmanaged/linux/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/a2-hosting#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/a2-hosting#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 16,
+          "label": "16",
+          "planId": "a2-hosting-linux-vps-32gb",
+          "planName": "Linux VPS 32GB",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/a2-hosting#plan-a2-hosting-linux-vps-32gb"
+        },
+        "ram": {
+          "value": 32,
+          "label": "32 GB",
+          "planId": "a2-hosting-linux-vps-32gb",
+          "planName": "Linux VPS 32GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/a2-hosting#plan-a2-hosting-linux-vps-32gb"
+        },
+        "storage": {
+          "value": 640,
+          "label": "640 GB",
+          "planId": "a2-hosting-linux-vps-32gb",
+          "planName": "Linux VPS 32GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/a2-hosting#plan-a2-hosting-linux-vps-32gb"
+        },
+        "transfer": null,
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/a2-hosting"
+    },
+    {
+      "slug": "accuwebhosting",
+      "name": "AccuWebHosting",
+      "logo": "/logos/accuwebhosting.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Overage billing",
+          "summary": "The VPS service terms specify overage billing at the published rate for transfer beyond the plan allowance.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.accuwebhosting.com/legal/service-terms/vps-private-cloud"
+          ],
+          "transfer": {
+            "scope": "VPS",
+            "allowance": "Plan allowance",
+            "window": "Unverified",
+            "counted": "Unverified",
+            "pooling": "Unverified",
+            "consequence": "Excess traffic billed"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/accuwebhosting#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/accuwebhosting#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/accuwebhosting#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "conditional",
+          "label": "Weekly in two regions",
+          "summary": "Free weekly full-server backups cover Linux VPS in Denver and Hyderabad. Restores depend on availability. Daily backups cost extra.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.accuwebhosting.com/web-services/vps-dedicated-server-backups"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/accuwebhosting#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/accuwebhosting#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 4,
+          "label": "4",
+          "planId": "accuwebhosting-supreme",
+          "planName": "VPS Supreme",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/accuwebhosting#plan-accuwebhosting-supreme"
+        },
+        "ram": {
+          "value": 32,
+          "label": "32 GB",
+          "planId": "accuwebhosting-supreme",
+          "planName": "VPS Supreme",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/accuwebhosting#plan-accuwebhosting-supreme"
+        },
+        "storage": {
+          "value": 400,
+          "label": "400 GB",
+          "planId": "accuwebhosting-supreme",
+          "planName": "VPS Supreme",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/accuwebhosting#plan-accuwebhosting-supreme"
+        },
+        "transfer": {
+          "value": 1,
+          "label": "1 TB",
+          "planId": "accuwebhosting-supreme",
+          "planName": "VPS Supreme",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/accuwebhosting#plan-accuwebhosting-supreme"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "accuwebhosting-edge",
+          "planName": "VPS Edge",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/accuwebhosting#plan-accuwebhosting-edge"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/accuwebhosting"
+    },
+    {
+      "slug": "amplica",
+      "name": "Amplica",
+      "logo": "/logos/amplica.svg",
+      "logoBgColor": "#7A29FF",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "yes",
+          "label": "Then 5 Mbps",
+          "summary": "Metered VPS ports drop to 5 Mbps until the monthly billing reset or a paid top-up. Unmetered and Windows plans have a separate 100 Mbps average outbound fair-use rule.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://amplica.net/fair-usage-policy"
+          ],
+          "transfer": {
+            "scope": "Metered VPS",
+            "allowance": "Plan allowance",
+            "window": "Billing month",
+            "counted": "Unverified",
+            "pooling": "Unverified",
+            "consequence": "5 Mbps until reset or top-up"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/amplica#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/amplica#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/amplica#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Paid weekly",
+          "summary": "Amplica sells a weekly full backup as an option when you order. It stores the copy on an external server and restores it on request.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://amplica.net/cheap-vps-hosting"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/amplica#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/amplica#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 8,
+          "label": "8",
+          "planId": "amplica-unmetered-l",
+          "planName": "VPS Unmetered L",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/amplica#plan-amplica-unmetered-l"
+        },
+        "ram": {
+          "value": 24,
+          "label": "24 GB",
+          "planId": "amplica-unmetered-l",
+          "planName": "VPS Unmetered L",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/amplica#plan-amplica-unmetered-l"
+        },
+        "storage": {
+          "value": 300,
+          "label": "300 GB",
+          "planId": "amplica-unmetered-l",
+          "planName": "VPS Unmetered L",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/amplica#plan-amplica-unmetered-l"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "amplica-unmetered-s",
+          "planName": "VPS Unmetered S",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/amplica#plan-amplica-unmetered-s"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "amplica-ssd-1",
+          "planName": "VPS SSD 1",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/amplica#plan-amplica-ssd-1"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/amplica"
+    },
+    {
+      "slug": "aws-lightsail",
+      "name": "AWS Lightsail",
+      "logo": "/logos/amazon-lightsail.png",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Paid overage",
+          "summary": "Lightsail pools monthly allowances for instances with the same bundle ID in one Region. Both directions count, but only eligible excess outbound traffic incurs per-GB charges.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-faq-data-transfer-allowance.html"
+          ],
+          "transfer": {
+            "scope": "Lightsail",
+            "allowance": "Bundle allowance",
+            "window": "Monthly",
+            "counted": "Inbound and outbound",
+            "pooling": "Same bundle ID and Region",
+            "consequence": "Excess outbound billed per GB"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/aws-lightsail#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/aws-lightsail#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/aws-lightsail#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Storage fees",
+          "summary": "Lightsail can take daily automatic snapshots of eligible instances. Snapshot storage costs $0.05 per GB per month.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-faq-snapshots.html"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/aws-lightsail#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "$0.05 / GB",
+          "summary": "Lightsail lets you capture instances and disks manually. You pay for stored snapshot data, with subsequent snapshots billed for changes.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-faq-snapshots.html"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/aws-lightsail#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 72,
+          "label": "72",
+          "planId": "aws-lightsail-144gb-72vcpu-1280gb",
+          "planName": "Lightsail 144 GB",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/aws-lightsail#plan-aws-lightsail-144gb-72vcpu-1280gb"
+        },
+        "ram": {
+          "value": 512,
+          "label": "512 GB",
+          "planId": "aws-lightsail-512gb-64vcpu-1280gb",
+          "planName": "Lightsail 512 GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/aws-lightsail#plan-aws-lightsail-512gb-64vcpu-1280gb"
+        },
+        "storage": {
+          "value": 1280,
+          "label": "1280 GB",
+          "planId": "aws-lightsail-64gb-16vcpu-1280gb",
+          "planName": "Lightsail 64 GB (16 vCPU)",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/aws-lightsail#plan-aws-lightsail-64gb-16vcpu-1280gb"
+        },
+        "transfer": {
+          "value": 10,
+          "label": "10 TB",
+          "planId": "aws-lightsail-192gb-48vcpu-1280gb",
+          "planName": "Lightsail 192 GB",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/aws-lightsail#plan-aws-lightsail-192gb-48vcpu-1280gb"
+        },
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/aws-lightsail"
+    },
+    {
+      "slug": "bluehost",
+      "name": "Bluehost",
+      "logo": "/logos/bluehost.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Unmetered",
+          "summary": "Self-managed VPS plans have unmetered transfer on a 1 Gbps port, subject to acceptable use. There is no monthly transfer cap.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.bluehost.com/help/article/bh-hardware-full-summary"
+          ],
+          "transfer": {
+            "scope": "Self-managed VPS",
+            "allowance": "Unmetered",
+            "window": "No fixed quota",
+            "counted": "Not metered",
+            "pooling": "Unverified",
+            "consequence": "Acceptable use applies"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/bluehost#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "no",
+          "label": "Unavailable",
+          "summary": "Bluehost lists nested virtualization as unavailable on its VPS hardware.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.bluehost.com/help/article/bh-hardware-full-summary"
+          ],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/bluehost#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/bluehost#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Self-managed",
+          "summary": "Self-managed VPS customers handle their own backups. Default local cPanel backups apply to managed hosting.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.bluehost.com/help/article/bh-hardware-full-summary"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/bluehost#automatic-backups"
+        },
+        "snapshots": {
+          "status": "no",
+          "label": "Unavailable",
+          "summary": "Bluehost explicitly excludes provider snapshots on self-managed VPS plans.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.bluehost.com/help/article/bh-hardware-full-summary"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/bluehost#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 8,
+          "label": "8",
+          "planId": "bluehost-nvme-16",
+          "planName": "NVMe 16",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/bluehost#plan-bluehost-nvme-16"
+        },
+        "ram": {
+          "value": 16,
+          "label": "16 GB",
+          "planId": "bluehost-nvme-16",
+          "planName": "NVMe 16",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/bluehost#plan-bluehost-nvme-16"
+        },
+        "storage": {
+          "value": 450,
+          "label": "450 GB",
+          "planId": "bluehost-nvme-16",
+          "planName": "NVMe 16",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/bluehost#plan-bluehost-nvme-16"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "bluehost-nvme-2",
+          "planName": "NVMe 2",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/bluehost#plan-bluehost-nvme-2"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "bluehost-nvme-2",
+          "planName": "NVMe 2",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/bluehost#plan-bluehost-nvme-2"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/bluehost"
+    },
+    {
+      "slug": "buyvm",
+      "name": "BuyVM",
+      "logo": "/logos/buyvm.png",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Unmetered",
+          "summary": "BuyVM lists unmetered transfer across its Dedicated KVM Slice plans. There is no monthly volume quota.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://buyvm.net/kvm-dedicated-server-slices/"
+          ],
+          "transfer": {
+            "scope": "Dedicated KVM Slices",
+            "allowance": "Unmetered",
+            "window": "No fixed quota",
+            "counted": "Not metered",
+            "pooling": "Unverified",
+            "consequence": "No volume overage"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/buyvm#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/buyvm#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "yes",
+          "label": "Via Stallion",
+          "summary": "In Stallion, import the ISO from a direct link, mount it and boot the installer. Eject the virtual CD after installation.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://wiki.buyvm.net/doku.php/stallion"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/buyvm#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Paid nightly",
+          "summary": "BuyVM offers nightly backups for Dedicated KVM Slices as an add-on. The service keeps seven days of backups.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.buyvm.net/features/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/buyvm#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "5 per location",
+          "summary": "BuyVM includes five free snapshots per location. You can use one to roll back a server or deploy a new instance from a template.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.buyvm.net/features/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/buyvm#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 7,
+          "label": "7",
+          "planId": "buyvm-28gb",
+          "planName": "Slice 28672 (dedicated cores)",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/buyvm#plan-buyvm-28gb"
+        },
+        "ram": {
+          "value": 28,
+          "label": "28 GB",
+          "planId": "buyvm-28gb",
+          "planName": "Slice 28672 (dedicated cores)",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/buyvm#plan-buyvm-28gb"
+        },
+        "storage": {
+          "value": 560,
+          "label": "560 GB",
+          "planId": "buyvm-28gb",
+          "planName": "Slice 28672 (dedicated cores)",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/buyvm#plan-buyvm-28gb"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "buyvm-slice-512",
+          "planName": "Slice 512",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/buyvm#plan-buyvm-slice-512"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "buyvm-slice-512",
+          "planName": "Slice 512",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/buyvm#plan-buyvm-slice-512"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/buyvm"
+    },
+    {
+      "slug": "contabo",
+      "product": "Cloud VPS",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Fair use",
+          "summary": "Singapore Cloud VPS includes unmetered traffic in both directions. Contabo emails customers about excessive use and may throttle disruptive traffic. It publishes no fixed quota, reduced speed or duration for this offer.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://help.contabo.com/en/support/solutions/articles/103000271195-are-there-any-bandwidth-or-traffic-limits-at-contabo/",
+            "https://contabo.com/en-us/vps-singapore/",
+            "https://help.contabo.com/en/support/solutions/articles/103000370782-how-to-reduce-outgoing-traffic"
+          ],
+          "transfer": {
+            "scope": "Singapore VPS",
+            "allowance": "Unlimited under fair use",
+            "window": "Unspecified",
+            "counted": "Inbound and outbound",
+            "pooling": "Unverified",
+            "consequence": "Fair-use notice and possible throttling"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/contabo#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "no",
+          "label": "Unavailable",
+          "summary": "Contabo excludes nested virtualization on its VPS line. Its VDS and dedicated servers are separate products that allow it.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://help.contabo.com/en/support/solutions/articles/103000271595-can-i-setup-nested-virtualization-on-my-server-"
+          ],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/contabo#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "conditional",
+          "label": "With add-on",
+          "summary": "Contabo requires the Custom Images add-on to install a bootable ISO. For an existing VPS without the add-on, contact support. Windows custom images are excluded.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://help.contabo.com/en/support/solutions/articles/103000274171-can-i-use-custom-images-on-my-server-"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/contabo#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Paid add-on",
+          "summary": "Contabo offers daily Auto Backup as an optional extra on eligible VPS lines. It stores copies separately for up to 10 days. Confirm eligibility for your plan before ordering.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://help.contabo.com/en/support/solutions/articles/103000331723-how-do-i-order-the-auto-backup-add-on-"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/contabo#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "30 days",
+          "summary": "Contabo Cloud VPS snapshots expire after 30 days. The plan determines how many you can store. Check the auto-deletion date in the control panel.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://help.contabo.com/en/support/solutions/articles/103000270385-how-do-i-create-a-snapshot-of-my-server-"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/contabo#snapshots"
+        }
+      },
+      "name": "Contabo",
+      "logo": "/logos/contabo.svg",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 24,
+          "label": "24",
+          "planId": "contabo-vds-xxl",
+          "planName": "Cloud VDS XXL",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/contabo#plan-contabo-vds-xxl"
+        },
+        "ram": {
+          "value": 96,
+          "label": "96 GB",
+          "planId": "contabo-cloud-vps-core-18",
+          "planName": "Cloud VPS 18",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/contabo#plan-contabo-cloud-vps-core-18"
+        },
+        "storage": {
+          "value": 1433.6,
+          "label": "1433.6 GB",
+          "planId": "contabo-storage-vps-50",
+          "planName": "Storage VPS 50",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/contabo#plan-contabo-storage-vps-50"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "contabo-cloud-vps-core-4",
+          "planName": "Cloud VPS 4",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/contabo#plan-contabo-cloud-vps-core-4"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "contabo-cloud-vps-core-16",
+          "planName": "Cloud VPS 16",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/contabo#plan-contabo-cloud-vps-core-16"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/contabo"
+    },
+    {
+      "slug": "cubepath",
+      "name": "CubePath",
+      "logo": "/logos/cubepath.png",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "$2 / TB",
+          "summary": "CubePath charges $2 per TB of public outbound traffic beyond the VPS plan’s calendar-month allowance. Inbound and private traffic are free.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://cubepath.com/docs/products/monitoring/bandwidth-usage",
+            "https://cubepath.com/terms"
+          ],
+          "transfer": {
+            "scope": "VPS",
+            "allowance": "Plan allowance",
+            "window": "Calendar month",
+            "counted": "Public outbound",
+            "pooling": "Unverified",
+            "consequence": "$2 per additional TB"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/cubepath#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/cubepath#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "conditional",
+          "label": "By request",
+          "summary": "Request an ISO by support ticket. CubePath decides whether to add it to the library. You can boot one image at a time through the console, with no direct VPS uploads.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://cubepath.com/docs/products/deployment/vps-isos",
+            "https://cubepath.com/terms"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/cubepath#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "+20%",
+          "summary": "CubePath charges 20% of the monthly VM price for its daily backup service. The default schedule runs at 03:00 UTC and keeps seven days.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://cubepath.com/docs/products/deployment/vps-backups"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/cubepath#automatic-backups"
+        },
+        "snapshots": {
+          "status": "conditional",
+          "label": "Backup service",
+          "summary": "CubePath’s backup service supports manual snapshots. A restore replaces the current data on the original machine.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://cubepath.com/docs/products/deployment/vps-backups"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/cubepath#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 48,
+          "label": "48",
+          "planId": "cubepath-dc-xxxlarge",
+          "planName": "Dedicated CPU dc.xxxlarge",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/cubepath#plan-cubepath-dc-xxxlarge"
+        },
+        "ram": {
+          "value": 192,
+          "label": "192 GB",
+          "planId": "cubepath-dc-xxxlarge",
+          "planName": "Dedicated CPU dc.xxxlarge",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/cubepath#plan-cubepath-dc-xxxlarge"
+        },
+        "storage": {
+          "value": 1000,
+          "label": "1000 GB",
+          "planId": "cubepath-dc-xxxlarge",
+          "planName": "Dedicated CPU dc.xxxlarge",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/cubepath#plan-cubepath-dc-xxxlarge"
+        },
+        "transfer": {
+          "value": 200,
+          "label": "200 TB",
+          "planId": "cubepath-dc-xxxlarge",
+          "planName": "Dedicated CPU dc.xxxlarge",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/cubepath#plan-cubepath-dc-xxxlarge"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "cubepath-dc-starter",
+          "planName": "Dedicated CPU dc.starter",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/cubepath#plan-cubepath-dc-starter"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/cubepath"
+    },
+    {
+      "slug": "digitalocean",
+      "product": "Droplets",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "$0.01 / GiB",
+          "summary": "DigitalOcean pools outbound allowances across a team’s Droplets. After the pool runs out, each extra GiB of outbound data costs $0.01. Inbound traffic is free.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.digitalocean.com/products/droplets/details/pricing/"
+          ],
+          "transfer": {
+            "scope": "Droplets",
+            "allowance": "Plan-specific",
+            "window": "Monthly",
+            "counted": "Outbound",
+            "pooling": "Team",
+            "consequence": "$0.01 per extra GiB"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/digitalocean#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "undocumented",
+          "label": "Unconfirmed",
+          "summary": "DigitalOcean describes restarting nested VMs after live migration. That guidance does not establish which new Droplets support them.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.digitalocean.com/products/droplets/details/live-migration/"
+          ],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/digitalocean#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "no",
+          "label": "Images only",
+          "summary": "DigitalOcean accepts compatible Linux and Unix-like disk images for Droplets. Its custom image service explicitly excludes ISO installers.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.digitalocean.com/products/custom-images/details/limits/"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/digitalocean#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Weekly +20%",
+          "summary": "DigitalOcean’s basic weekly backups cost 20% of the Droplet price. Daily backups cost 30%. Usage-based plans instead charge by restorable size.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.digitalocean.com/products/backups/details/pricing/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/digitalocean#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "$0.06 / GB",
+          "summary": "DigitalOcean charges $0.06 per GB per month for a Droplet snapshot. Volume snapshots are billed separately at $0.06 per GiB per month.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.digitalocean.com/products/snapshots/details/pricing/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/digitalocean#snapshots"
+        }
+      },
+      "name": "DigitalOcean",
+      "logo": "/logos/digitalocean.svg",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 48,
+          "label": "48",
+          "planId": "digitalocean-cpu-optimized-96gb-48vcpu-600gb",
+          "planName": "CPU-Optimized 96 GB",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/digitalocean#plan-digitalocean-cpu-optimized-96gb-48vcpu-600gb"
+        },
+        "ram": {
+          "value": 256,
+          "label": "256 GB",
+          "planId": "digitalocean-memory-optimized-256gb-32vcpu-800gb",
+          "planName": "Memory-Optimized 256 GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/digitalocean#plan-digitalocean-memory-optimized-256gb-32vcpu-800gb"
+        },
+        "storage": {
+          "value": 4690,
+          "label": "4690 GB",
+          "planId": "digitalocean-storage-optimized-256gb-32vcpu-4690gb",
+          "planName": "Storage-Optimized 256 GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/digitalocean#plan-digitalocean-storage-optimized-256gb-32vcpu-4690gb"
+        },
+        "transfer": {
+          "value": 11,
+          "label": "11 TB",
+          "planId": "digitalocean-cpu-optimized-96gb-48vcpu-600gb",
+          "planName": "CPU-Optimized 96 GB",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/digitalocean#plan-digitalocean-cpu-optimized-96gb-48vcpu-600gb"
+        },
+        "speed": {
+          "value": 2000,
+          "label": "2 Gbps",
+          "planId": "digitalocean-basic-0.5gb-1vcpu-10gb",
+          "planName": "Basic 512 MB",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/digitalocean#plan-digitalocean-basic-0.5gb-1vcpu-10gb"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/digitalocean"
+    },
+    {
+      "slug": "evoxt",
+      "name": "Evoxt",
+      "logo": "/logos/evoxt.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "catalog",
+          "label": "0.5–10 TB",
+          "summary": "VPS Scouter lists 11 plans for Evoxt. Monthly transfer · 0.5–10 TB. Confirm any overage fees or throttling with Evoxt.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://vpsscouter.com/data/vps-prices.json"
+          ],
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/evoxt#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/evoxt#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/evoxt#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "yes",
+          "label": "Weekly",
+          "summary": "Evoxt includes automated weekly backups with its virtual machines. Check which recovery points are available before replacing a server.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://evoxt.com/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/evoxt#automatic-backups"
+        },
+        "snapshots": {
+          "status": "conditional",
+          "label": "Enhanced Backup",
+          "summary": "The paid enhanced backup plan allows five manual VM backups and five restores per month. Its price matches the VM storage cost. Standard backups run weekly.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://evoxt.com/evoxt/evoxt-vm-dashboard/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/evoxt#snapshots"
+        }
+      },
+      "planSummary": "11 plans · 1–16 vCPU · 0.5–32 GB RAM · 5–100 GB disk",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 16,
+          "label": "16",
+          "planId": "evoxt-vm-12",
+          "planName": "VM-12",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/evoxt#plan-evoxt-vm-12"
+        },
+        "ram": {
+          "value": 32,
+          "label": "32 GB",
+          "planId": "evoxt-vm-16",
+          "planName": "VM-16",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/evoxt#plan-evoxt-vm-16"
+        },
+        "storage": {
+          "value": 100,
+          "label": "100 GB",
+          "planId": "evoxt-vm-16",
+          "planName": "VM-16",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/evoxt#plan-evoxt-vm-16"
+        },
+        "transfer": {
+          "value": 10,
+          "label": "10 TB",
+          "planId": "evoxt-vm-16",
+          "planName": "VM-16",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/evoxt#plan-evoxt-vm-16"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "evoxt-vm-0-5",
+          "planName": "VM-0.5",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/evoxt#plan-evoxt-vm-0-5"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/evoxt"
+    },
+    {
+      "slug": "fastcomet",
+      "name": "FastComet",
+      "logo": "/logos/fastcomet.svg",
+      "logoBgColor": "#007aff",
+      "product": "Fully Managed Cloud VPS",
+      "facts": {
+        "network-transfer": {
+          "status": "catalog",
+          "label": "4–20 TB",
+          "summary": "VPS Scouter lists 7 plans for FastComet. Monthly transfer · 4–20 TB. Confirm any overage fees or throttling with FastComet.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://vpsscouter.com/data/vps-prices.json"
+          ],
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/fastcomet#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/fastcomet#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/fastcomet#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "yes",
+          "label": "Included",
+          "summary": "FastComet · Fully Managed Cloud VPS. Free daily and weekly backups and restores.",
+          "sources": [
+            "https://www.fastcomet.com/vps-pricing"
+          ],
+          "checkedAt": "2026-12-09",
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/fastcomet#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/fastcomet#snapshots"
+        }
+      },
+      "planSummary": "7 plans · 2–24 vCPU · 4–128 GB RAM · 80–2560 GB disk",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 24,
+          "label": "24",
+          "planId": "fastcomet-cloud-8",
+          "planName": "Cloud 8",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/fastcomet#plan-fastcomet-cloud-8"
+        },
+        "ram": {
+          "value": 128,
+          "label": "128 GB",
+          "planId": "fastcomet-cloud-8",
+          "planName": "Cloud 8",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/fastcomet#plan-fastcomet-cloud-8"
+        },
+        "storage": {
+          "value": 2560,
+          "label": "2560 GB",
+          "planId": "fastcomet-cloud-8",
+          "planName": "Cloud 8",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/fastcomet#plan-fastcomet-cloud-8"
+        },
+        "transfer": {
+          "value": 20,
+          "label": "20 TB",
+          "planId": "fastcomet-cloud-6",
+          "planName": "Cloud 6",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/fastcomet#plan-fastcomet-cloud-6"
+        },
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/fastcomet"
+    },
+    {
+      "slug": "fasthosts",
+      "name": "Fasthosts",
+      "logo": "/logos/fasthosts.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Unlimited",
+          "summary": "Standard VPS plans include unlimited traffic at 1 Gbps. The acceptable use policy restricts sustained excessive use.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.fasthosts.co.uk/virtual-private-servers",
+            "https://www.fasthosts.co.uk/terms/policies/acceptable-use-policy"
+          ],
+          "transfer": {
+            "scope": "Standard VPS",
+            "allowance": "Unlimited",
+            "window": "No fixed quota",
+            "counted": "Not metered",
+            "pooling": "Unverified",
+            "consequence": "Acceptable use applies"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/fasthosts#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/fasthosts#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/fasthosts#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Paid add-on",
+          "summary": "Fasthosts lists scheduled backups through Cyber Protect as a paid VPS add-on.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.fasthosts.co.uk/virtual-private-servers"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/fasthosts#automatic-backups"
+        },
+        "snapshots": {
+          "status": "conditional",
+          "label": "Cyber Protect",
+          "summary": "The paid Cyber Protect add-on supports manual disk images with boot information and configurable retention. An included native VPS snapshot slot is unconfirmed.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.fasthosts.co.uk/virtual-private-servers",
+            "https://www.fasthosts.co.uk/cyber-protect"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/fasthosts#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 16,
+          "label": "16",
+          "planId": "fasthosts-ram-vps-16",
+          "planName": "RAM VPS 16",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/fasthosts#plan-fasthosts-ram-vps-16"
+        },
+        "ram": {
+          "value": 64,
+          "label": "64 GB",
+          "planId": "fasthosts-ram-vps-16",
+          "planName": "RAM VPS 16",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/fasthosts#plan-fasthosts-ram-vps-16"
+        },
+        "storage": {
+          "value": 960,
+          "label": "960 GB",
+          "planId": "fasthosts-ram-vps-16",
+          "planName": "RAM VPS 16",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/fasthosts#plan-fasthosts-ram-vps-16"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "fasthosts-vps-1",
+          "planName": "VPS 1",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/fasthosts#plan-fasthosts-vps-1"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "fasthosts-vps-1",
+          "planName": "VPS 1",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/fasthosts#plan-fasthosts-vps-1"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/fasthosts"
+    },
+    {
+      "slug": "greengeeks",
+      "name": "GreenGeeks",
+      "logo": "/logos/greengeeks.webp",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Unmetered",
+          "summary": "GreenGeeks lists unmetered transfer on all four self-managed VPS sizes, from 4 GB to 32 GB RAM.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.greengeeks.com/pricing/"
+          ],
+          "transfer": {
+            "scope": "Self-managed VPS",
+            "allowance": "Unmetered",
+            "window": "No fixed quota",
+            "counted": "Not metered",
+            "pooling": "Unverified",
+            "consequence": "No volume overage"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/greengeeks#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/greengeeks#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/greengeeks#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Self-managed",
+          "summary": "GreenGeeks leaves backups to the customer on its self-managed VPS plans. Set up a separate backup routine.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.greengeeks.com/support/article/self-managed-vps-vs-managed-vps/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/greengeeks#automatic-backups"
+        },
+        "snapshots": {
+          "status": "no",
+          "label": "Unavailable",
+          "summary": "GreenGeeks excludes snapshots on self-managed VPS plans and advises keeping copies off the server.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.greengeeks.com/agent-hosting/always-on-agents/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/greengeeks#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 8,
+          "label": "8",
+          "planId": "greengeeks-self-managed-vps-32gb",
+          "planName": "Self-managed VPS 32GB",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/greengeeks#plan-greengeeks-self-managed-vps-32gb"
+        },
+        "ram": {
+          "value": 32,
+          "label": "32 GB",
+          "planId": "greengeeks-self-managed-vps-32gb",
+          "planName": "Self-managed VPS 32GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/greengeeks#plan-greengeeks-self-managed-vps-32gb"
+        },
+        "storage": {
+          "value": 400,
+          "label": "400 GB",
+          "planId": "greengeeks-self-managed-vps-32gb",
+          "planName": "Self-managed VPS 32GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/greengeeks#plan-greengeeks-self-managed-vps-32gb"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "greengeeks-self-managed-vps-4gb",
+          "planName": "Self-managed VPS 4GB",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/greengeeks#plan-greengeeks-self-managed-vps-4gb"
+        },
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/greengeeks"
+    },
+    {
+      "slug": "hawkhost",
+      "name": "HawkHost",
+      "logo": "/logos/hawkhost.webp",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "catalog",
+          "label": "2–20 TB",
+          "summary": "VPS Scouter lists 7 plans for HawkHost. Monthly transfer · 2–20 TB. Confirm any overage fees or throttling with HawkHost.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://vpsscouter.com/data/vps-prices.json"
+          ],
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/hawkhost#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/hawkhost#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/hawkhost#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Unavailable",
+          "summary": "Hawk Host explicitly excludes Cloud VPS backups and advises customers to keep offsite copies before system upgrades.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.hawkhost.com/kb/cloud-vps/cpanel/elevate/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/hawkhost#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/hawkhost#snapshots"
+        }
+      },
+      "planSummary": "7 plans · 1–16 vCPU · 1–64 GB RAM · 30–1300 GB disk",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 16,
+          "label": "16",
+          "planId": "hawkhost-64gb-16cpu-1300gb",
+          "planName": "HawkHost 64GB",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/hawkhost#plan-hawkhost-64gb-16cpu-1300gb"
+        },
+        "ram": {
+          "value": 64,
+          "label": "64 GB",
+          "planId": "hawkhost-64gb-16cpu-1300gb",
+          "planName": "HawkHost 64GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hawkhost#plan-hawkhost-64gb-16cpu-1300gb"
+        },
+        "storage": {
+          "value": 1300,
+          "label": "1300 GB",
+          "planId": "hawkhost-64gb-16cpu-1300gb",
+          "planName": "HawkHost 64GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hawkhost#plan-hawkhost-64gb-16cpu-1300gb"
+        },
+        "transfer": {
+          "value": 20,
+          "label": "20 TB",
+          "planId": "hawkhost-64gb-16cpu-1300gb",
+          "planName": "HawkHost 64GB",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/hawkhost#plan-hawkhost-64gb-16cpu-1300gb"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "hawkhost-1gb-1cpu-30gb",
+          "planName": "HawkHost 1GB",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/hawkhost#plan-hawkhost-1gb-1cpu-30gb"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/hawkhost"
+    },
+    {
+      "slug": "hetzner",
+      "product": "Cloud Servers",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Extra traffic billed",
+          "summary": "Hetzner includes 20 TB on European CPX servers. Singapore CPX allowances range from 0.5 to 5 TB by plan. Extra traffic is billed in 100 MB blocks.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.hetzner.com/robot/general/traffic/"
+          ],
+          "transfer": {
+            "scope": "CPX · Europe and Singapore",
+            "allowance": "20 TB EU, 0.5–5 TB Singapore",
+            "window": "Monthly",
+            "counted": "Outgoing",
+            "pooling": "Per server",
+            "consequence": "Billed in 100 MB blocks"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/hetzner#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "no",
+          "label": "Unavailable",
+          "summary": "Hetzner does not allow running nested virtual machines on its Cloud Servers. This restriction concerns the cloud product line.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.hetzner.com/cloud/servers/faq/"
+          ],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/hetzner#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "conditional",
+          "label": "By request",
+          "summary": "Hetzner support can mount an ISO from a direct download link. Choose the correct CPU architecture. Windows and end-of-life systems are excluded.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.hetzner.com/cloud/servers/faq/"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/hetzner#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "+20%",
+          "summary": "Hetzner Cloud backups cost 20% of the server price. Seven daily slots rotate automatically. Attached Volumes need their own backup.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.hetzner.com/cloud/servers/backups-snapshots/overview/",
+            "https://docs.hetzner.com/cloud/billing/faq/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/hetzner#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "Until deleted",
+          "summary": "Hetzner keeps manual snapshots until you delete them and charges per GB of compressed storage per month. Attached Volumes are excluded.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.hetzner.com/cloud/servers/backups-snapshots/overview/",
+            "https://docs.hetzner.com/cloud/billing/faq/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/hetzner#snapshots"
+        }
+      },
+      "name": "Hetzner",
+      "logo": "/logos/hetzner.svg",
+      "logoBgColor": "#FFFFFF",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 48,
+          "label": "48",
+          "planId": "hetzner-ccx63",
+          "planName": "CCX63",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/hetzner#plan-hetzner-ccx63"
+        },
+        "ram": {
+          "value": 192,
+          "label": "192 GB",
+          "planId": "hetzner-ccx63",
+          "planName": "CCX63",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hetzner#plan-hetzner-ccx63"
+        },
+        "storage": {
+          "value": 960,
+          "label": "960 GB",
+          "planId": "hetzner-ccx63",
+          "planName": "CCX63",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hetzner#plan-hetzner-ccx63"
+        },
+        "transfer": {
+          "value": 60,
+          "label": "60 TB",
+          "planId": "hetzner-ccx63",
+          "planName": "CCX63",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/hetzner#plan-hetzner-ccx63"
+        },
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/hetzner"
+    },
+    {
+      "slug": "hostens",
+      "name": "Hostens",
+      "logo": "/logos/hostens.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "yes",
+          "label": "10% of port speed",
+          "summary": "Exceeding the monthly VPS allowance cuts port speed to one tenth until next month. A 1 Gbps port drops to 100 Mbps.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://help.hostens.com/en/articles/311818-what-is-the-port-speed-of-my-vps"
+          ],
+          "transfer": {
+            "scope": "VPS",
+            "allowance": "Plan allowance",
+            "window": "Monthly",
+            "counted": "Unverified",
+            "pooling": "Unverified",
+            "consequence": "One tenth of port speed until next month"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/hostens#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/hostens#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "no",
+          "label": "Unavailable",
+          "summary": "Hostens rules out customer OS images on its virtualization platform. Support can review requests to add a missing OS or version to the template list.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://help.hostens.com/en/articles/311907-install-reinstall-os",
+            "https://help.hostens.com/en/articles/311817-can-i-add-my-own-os-image"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/hostens#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "$1 / month",
+          "summary": "Hostens charges $1 a month for daily and weekly VPS backups, kept for up to a week. Each restore request costs $29.99. Storage VPS plans have no backup option.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://help.hostens.com/en/articles/311910-do-you-offer-backups"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/hostens#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/hostens#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 3,
+          "label": "3",
+          "planId": "hostens-kvm-8-gb",
+          "planName": "KVM 8 GB (3 vCPU, 80 GB)",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/hostens#plan-hostens-kvm-8-gb"
+        },
+        "ram": {
+          "value": 8,
+          "label": "8 GB",
+          "planId": "hostens-kvm-8-gb",
+          "planName": "KVM 8 GB (3 vCPU, 80 GB)",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hostens#plan-hostens-kvm-8-gb"
+        },
+        "storage": {
+          "value": 1024,
+          "label": "1024 GB",
+          "planId": "hostens-storage-large",
+          "planName": "Storage Large",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hostens#plan-hostens-storage-large"
+        },
+        "transfer": {
+          "value": 16,
+          "label": "16 TB",
+          "planId": "hostens-kvm-8-gb",
+          "planName": "KVM 8 GB (3 vCPU, 80 GB)",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/hostens#plan-hostens-kvm-8-gb"
+        },
+        "speed": {
+          "value": 100,
+          "label": "100 Mbps",
+          "planId": "hostens-kvm-2-gb",
+          "planName": "KVM 2 GB (1 vCPU, 20 GB)",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/hostens#plan-hostens-kvm-2-gb"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/hostens"
+    },
+    {
+      "slug": "hostgator",
+      "name": "HostGator",
+      "logo": "/logos/hostgator.svg",
+      "logoBgColor": "#191936",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Unmetered",
+          "summary": "NVMe VPS plans list unmetered transfer for normal use. HostGator may email customers to reduce excessive bandwidth use.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.hostgator.com/help/article/nvme-vps-hosting-getting-started"
+          ],
+          "transfer": {
+            "scope": "NVMe VPS",
+            "allowance": "Unmetered",
+            "window": "No fixed quota",
+            "counted": "Not metered",
+            "pooling": "Unverified",
+            "consequence": "Possible usage warning"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/hostgator#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/hostgator#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/hostgator#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Unavailable",
+          "summary": "HostGator says it does not maintain VPS backups. Customers can configure their own via WHM and cPanel.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.hostgator.com/help/article/nvme-vps-hosting-getting-started",
+            "https://www.hostgator.com/help/article/vps-general-information"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/hostgator#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/hostgator#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 1,
+          "label": "1",
+          "planId": "hostgator-snappy-1000---nvme-2",
+          "planName": "Snappy 1000 - NVMe 2",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/hostgator#plan-hostgator-snappy-1000---nvme-2"
+        },
+        "ram": {
+          "value": 2,
+          "label": "2 GB",
+          "planId": "hostgator-snappy-1000---nvme-2",
+          "planName": "Snappy 1000 - NVMe 2",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hostgator#plan-hostgator-snappy-1000---nvme-2"
+        },
+        "storage": {
+          "value": 50,
+          "label": "50 GB",
+          "planId": "hostgator-snappy-1000---nvme-2",
+          "planName": "Snappy 1000 - NVMe 2",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hostgator#plan-hostgator-snappy-1000---nvme-2"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "hostgator-snappy-1000---nvme-2",
+          "planName": "Snappy 1000 - NVMe 2",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/hostgator#plan-hostgator-snappy-1000---nvme-2"
+        },
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/hostgator"
+    },
+    {
+      "slug": "hostinger",
+      "product": "KVM VPS",
+      "facts": {
+        "network-transfer": {
+          "status": "yes",
+          "label": "Then 10 Mbps",
+          "summary": "Hostinger limits the connection to 10 Mbps once the VPS uses its monthly allowance. Normal speed returns at the start of the next month.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.hostinger.com/support/8789965-what-happens-if-your-vps-bandwidth-resource-limits-are-exceeded/"
+          ],
+          "transfer": {
+            "scope": "VPS",
+            "allowance": "Plan-specific",
+            "window": "Calendar month",
+            "counted": "Bandwidth usage",
+            "pooling": "Per VPS",
+            "consequence": "10 Mbps until reset"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/hostinger#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "no",
+          "label": "Unavailable",
+          "summary": "Hostinger runs VPS instances on KVM but does not support a nested hypervisor inside the VPS.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.hostinger.com/support/10429687-is-nested-virtualization-supported-in-hostinger/"
+          ],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/hostinger#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "no",
+          "label": "Templates only",
+          "summary": "Hostinger does not accept uploads of a customer’s own operating system image on its VPS plans. Choose from the available templates.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.hostinger.com/support/8852324-can-you-add-your-own-os-image-to-vps-at-hostinger/"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/hostinger#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "yes",
+          "label": "Weekly",
+          "summary": "Hostinger includes a weekly backup and offers daily backups as an upgrade. It retains up to two copies of each enabled type.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.hostinger.com/support/1583232-how-to-back-up-or-restore-a-vps-at-hostinger/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/hostinger#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "1 day",
+          "summary": "Hostinger allows one manual VPS snapshot. It expires after one day. Reinstalling the OS or restoring a backup also removes it.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.hostinger.com/support/1583232-how-to-back-up-or-restore-a-vps-at-hostinger/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/hostinger#snapshots"
+        }
+      },
+      "name": "Hostinger",
+      "logo": "/logos/hostinger.svg",
+      "logoBgColor": "#673DE6",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 8,
+          "label": "8",
+          "planId": "hostinger-kvm-8",
+          "planName": "KVM 8",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/hostinger#plan-hostinger-kvm-8"
+        },
+        "ram": {
+          "value": 32,
+          "label": "32 GB",
+          "planId": "hostinger-kvm-8",
+          "planName": "KVM 8",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hostinger#plan-hostinger-kvm-8"
+        },
+        "storage": {
+          "value": 400,
+          "label": "400 GB",
+          "planId": "hostinger-kvm-8",
+          "planName": "KVM 8",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hostinger#plan-hostinger-kvm-8"
+        },
+        "transfer": {
+          "value": 32,
+          "label": "32 TB",
+          "planId": "hostinger-kvm-8",
+          "planName": "KVM 8",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/hostinger#plan-hostinger-kvm-8"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "hostinger-kvm-1",
+          "planName": "KVM 1",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/hostinger#plan-hostinger-kvm-1"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/hostinger"
+    },
+    {
+      "slug": "hostpapa",
+      "name": "HostPapa",
+      "logo": "/logos/hostpapa.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Varies by tier",
+          "summary": "Unmanaged Start includes 4 TB. Progress and Achieve include 8 TB each. Excel and Triumph are unmetered. Where an allowance applies, exceeding the monthly total or daily average can trigger an upgrade request or an extra fee. Either traffic direction may count.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.hostpapa.com/web-hosting-plan/unmanaged-vps-hosting/",
+            "https://www.hostpapa.com/terms/vps/"
+          ],
+          "transfer": {
+            "scope": "Unmanaged VPS",
+            "allowance": "4 TB, 8 TB or unmetered",
+            "window": "Monthly and daily average",
+            "counted": "Either direction",
+            "pooling": "Unverified",
+            "consequence": "Possible upgrade or fee on metered tiers"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/hostpapa#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/hostpapa#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/hostpapa#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Optional extra",
+          "summary": "HostPapa assigns backup responsibility to the unmanaged customer. Its terms describe backup service as a paid option unless expressly included. The Start through Triumph unmanaged offers do not list that inclusion.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.hostpapa.com/web-hosting-plan/unmanaged-vps-hosting/",
+            "https://www.hostpapa.com/terms/vps/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/hostpapa#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/hostpapa#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 32,
+          "label": "32",
+          "planId": "hostpapa-triumph",
+          "planName": "Triumph",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/hostpapa#plan-hostpapa-triumph"
+        },
+        "ram": {
+          "value": 32,
+          "label": "32 GB",
+          "planId": "hostpapa-triumph",
+          "planName": "Triumph",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hostpapa#plan-hostpapa-triumph"
+        },
+        "storage": {
+          "value": 500,
+          "label": "500 GB",
+          "planId": "hostpapa-triumph",
+          "planName": "Triumph",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hostpapa#plan-hostpapa-triumph"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "hostpapa-excel",
+          "planName": "Excel",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/hostpapa#plan-hostpapa-excel"
+        },
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/hostpapa"
+    },
+    {
+      "slug": "hostwinds",
+      "name": "Hostwinds",
+      "logo": "/logos/hostwinds.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "yes",
+          "label": "Then 3 Mbps",
+          "summary": "Cloud servers exceeding monthly bandwidth are capped at 3 Mbps and charged $0.01 per additional gigabit. Usage resets on the billing day. Upgrading to a larger allowance lifts the cap.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.hostwinds.com/legal/terms"
+          ],
+          "transfer": {
+            "scope": "Cloud servers",
+            "allowance": "Plan allowance",
+            "window": "Billing month",
+            "counted": "Unverified",
+            "pooling": "Unverified",
+            "consequence": "3 Mbps and $0.01 per extra gigabit"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/hostwinds#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "no",
+          "label": "Unavailable",
+          "summary": "Hostwinds excludes nested virtualization on its VPS plans. Hosting VMs requires a compatible dedicated server.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.hostwinds.com/tutorials/virtualization-on-hostwinds-servers-dedicated"
+          ],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/hostwinds#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "yes",
+          "label": "Custom ISO",
+          "summary": "Hostwinds lists custom ISOs for unmanaged Linux VPS instances. Confirm any installer-specific requirements with the provider.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.hostwinds.com/vps/unmanaged-linux"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/hostwinds#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Paid nightly backups",
+          "summary": "Managed and unmanaged VPS backups cost $1 per month plus $0.03 per GB of backup storage per month. Nightly copies and 60 days of retention are the defaults. Both settings can change.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.hostwinds.com/vps/unmanaged-linux",
+            "https://www.hostwinds.com/product-docs/backups/backups-retention-periods",
+            "https://www.hostwinds.com/product-docs/account/add-ons-and-how-to-purchase-and-activate"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/hostwinds#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "Live snapshots",
+          "summary": "Hostwinds supports snapshots of a running unmanaged Linux VPS. Filesystem consistency depends on the kernel and workload.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.hostwinds.com/vps/unmanaged-linux"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/hostwinds#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 16,
+          "label": "16",
+          "planId": "hostwinds-96gb-16cpu-750gb-9tb",
+          "planName": "Unmanaged Linux VPS 96GB RAM 16CPU",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/hostwinds#plan-hostwinds-96gb-16cpu-750gb-9tb"
+        },
+        "ram": {
+          "value": 96,
+          "label": "96 GB",
+          "planId": "hostwinds-96gb-16cpu-750gb-9tb",
+          "planName": "Unmanaged Linux VPS 96GB RAM 16CPU",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hostwinds#plan-hostwinds-96gb-16cpu-750gb-9tb"
+        },
+        "storage": {
+          "value": 750,
+          "label": "750 GB",
+          "planId": "hostwinds-96gb-16cpu-750gb-9tb",
+          "planName": "Unmanaged Linux VPS 96GB RAM 16CPU",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/hostwinds#plan-hostwinds-96gb-16cpu-750gb-9tb"
+        },
+        "transfer": {
+          "value": 9,
+          "label": "9 TB",
+          "planId": "hostwinds-96gb-16cpu-750gb-9tb",
+          "planName": "Unmanaged Linux VPS 96GB RAM 16CPU",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/hostwinds#plan-hostwinds-96gb-16cpu-750gb-9tb"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "hostwinds-1gb-1cpu-30gb-1tb",
+          "planName": "Unmanaged Linux VPS 1GB RAM 1CPU",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/hostwinds#plan-hostwinds-1gb-1cpu-30gb-1tb"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/hostwinds"
+    },
+    {
+      "slug": "inmotion",
+      "name": "InMotion Hosting",
+      "logo": "/logos/inmotion-hosting.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Unlimited",
+          "summary": "Self-managed VPS plans advertise unlimited bandwidth without metered billing. InMotion reserves remedies for excessive use under its reasonable-use terms.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.inmotionhosting.com/vps-hosting?currency=EUR",
+            "https://www.inmotionhosting.com/legal/bandwidth-and-disk-usage/"
+          ],
+          "transfer": {
+            "scope": "Self-managed VPS",
+            "allowance": "Unlimited",
+            "window": "No fixed quota",
+            "counted": "Not metered",
+            "pooling": "Unverified",
+            "consequence": "Reasonable use applies"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/inmotion#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/inmotion#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/inmotion#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Self-managed",
+          "summary": "The customer handles backups on self-managed VPS plans. Daily backups advertised for managed Linux VPS are a separate offer.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.inmotionhosting.com/vps-hosting?currency=EUR",
+            "https://www.inmotionhosting.com/vps-hosting/linux-vps"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/inmotion#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "One free slot",
+          "summary": "Managed and self-managed VPS support a manual snapshot. Free storage expires after seven days unless the snapshot moves to a long-term slot. Extra slots cost $1 per month each.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.inmotionhosting.com/support/product-guides/vps-hosting/snapshots/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/inmotion#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 16,
+          "label": "16",
+          "planId": "inmotion-vps-16-vcpu",
+          "planName": "VPS 16 vCPU",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/inmotion#plan-inmotion-vps-16-vcpu"
+        },
+        "ram": {
+          "value": 32,
+          "label": "32 GB",
+          "planId": "inmotion-vps-16-vcpu",
+          "planName": "VPS 16 vCPU",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/inmotion#plan-inmotion-vps-16-vcpu"
+        },
+        "storage": {
+          "value": 460,
+          "label": "460 GB",
+          "planId": "inmotion-vps-16-vcpu",
+          "planName": "VPS 16 vCPU",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/inmotion#plan-inmotion-vps-16-vcpu"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "inmotion-vps-8-vcpu",
+          "planName": "VPS 8 vCPU",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/inmotion#plan-inmotion-vps-8-vcpu"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "inmotion-vps-4-vcpu",
+          "planName": "VPS 4 vCPU",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/inmotion#plan-inmotion-vps-4-vcpu"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/inmotion"
+    },
+    {
+      "slug": "interserver",
+      "product": "KVM VPS",
+      "facts": {
+        "network-transfer": {
+          "status": "undocumented",
+          "label": "2 TB per slice",
+          "summary": "InterServer includes 2 TB of monthly transfer with one Linux Cloud Compute slice. The FAQ lists a shared 10 Gbps port but does not specify the overage policy.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.interserver.net/vps/faq.html"
+          ],
+          "transfer": {
+            "scope": "Linux Cloud Compute, one slice",
+            "allowance": "2 TB",
+            "window": "Monthly",
+            "counted": "Transfer",
+            "pooling": "Unverified",
+            "consequence": "Unconfirmed"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/interserver#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "no",
+          "label": "Off on new nodes",
+          "summary": "InterServer disables nested virtualization on new Ubuntu 26 LTS KVM host nodes. Older nodes may retain support. The guest OS you install does not decide the host version.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.interserver.net/tips/nested-virtualization-for-interserver-kvm-systems/"
+          ],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/interserver#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "yes",
+          "label": "HTTPS URL",
+          "summary": "InterServer accepts custom ISO images on KVM VPS. Use a direct HTTPS link whose server supports range requests. The provider flags Windows as untested.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.interserver.net/tips/mount-custom-iso-on-kvm-vps/"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/interserver#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Self-managed",
+          "summary": "InterServer’s terms say VPS backups do not run by default. Arrange your own recurring copies and keep an independent copy outside the server.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.interserver.net/terms-of-service.html"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/interserver#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "On demand",
+          "summary": "InterServer KVM VPS users can take manual snapshots in the control panel. Check which recovery points are available for the individual service.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.interserver.net/tips/backup-availability-per-service/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/interserver#snapshots"
+        }
+      },
+      "name": "InterServer",
+      "logo": "/logos/interserver.svg",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 16,
+          "label": "16",
+          "planId": "interserver-32-slice-64gb-16cpu",
+          "planName": "32 Slice",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/interserver#plan-interserver-32-slice-64gb-16cpu"
+        },
+        "ram": {
+          "value": 64,
+          "label": "64 GB",
+          "planId": "interserver-32-slice-64gb-16cpu",
+          "planName": "32 Slice",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/interserver#plan-interserver-32-slice-64gb-16cpu"
+        },
+        "storage": {
+          "value": 1280,
+          "label": "1280 GB",
+          "planId": "interserver-32-slice-64gb-16cpu",
+          "planName": "32 Slice",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/interserver#plan-interserver-32-slice-64gb-16cpu"
+        },
+        "transfer": {
+          "value": 64,
+          "label": "64 TB",
+          "planId": "interserver-32-slice-64gb-16cpu",
+          "planName": "32 Slice",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/interserver#plan-interserver-32-slice-64gb-16cpu"
+        },
+        "speed": {
+          "value": 10000,
+          "label": "10 Gbps",
+          "planId": "interserver-1-slice-2gb-1cpu",
+          "planName": "1 Slice",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/interserver#plan-interserver-1-slice-2gb-1cpu"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/interserver"
+    },
+    {
+      "slug": "ionos",
+      "name": "IONOS",
+      "logo": "/logos/ionos.svg",
+      "logoBgColor": "#001B41",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Unlimited",
+          "summary": "IONOS advertises unlimited VPS traffic at up to 1 Gbps with no monthly transfer quota.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.ionos.com/servers/vps"
+          ],
+          "transfer": {
+            "scope": "VPS",
+            "allowance": "Unlimited",
+            "window": "No fixed quota",
+            "counted": "Not metered",
+            "pooling": "Unverified",
+            "consequence": "No volume overage"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/ionos#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/ionos#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/ionos#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Paid add-on",
+          "summary": "IONOS offers Cloud Backup by Acronis as an optional VPS service. Its US page lists prices from $0.065 per GB per month.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.ionos.com/servers/vps"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/ionos#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "VPS+ images",
+          "summary": "IONOS advertises point-in-time rollback using full server images on VPS+. Cloud Panel supports manual image creation. Image use is restricted to the original data center.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.ionos.com/servers/vps.html",
+            "https://www.ionos.com/help/server-cloud-infrastructure/images/images-general-information/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/ionos#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 8,
+          "label": "8",
+          "planId": "ionos-vps-xl+-16gb-8vcpu",
+          "planName": "VPS XL+",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/ionos#plan-ionos-vps-xl%2B-16gb-8vcpu"
+        },
+        "ram": {
+          "value": 16,
+          "label": "16 GB",
+          "planId": "ionos-vps-xl+-16gb-8vcpu",
+          "planName": "VPS XL+",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/ionos#plan-ionos-vps-xl%2B-16gb-8vcpu"
+        },
+        "storage": {
+          "value": 480,
+          "label": "480 GB",
+          "planId": "ionos-vps-xl+-16gb-8vcpu",
+          "planName": "VPS XL+",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/ionos#plan-ionos-vps-xl%2B-16gb-8vcpu"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "ionos-vps-s+-2gb-1vcpu",
+          "planName": "VPS S+",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/ionos#plan-ionos-vps-s%2B-2gb-1vcpu"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "ionos-vps-s+-2gb-1vcpu",
+          "planName": "VPS S+",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/ionos#plan-ionos-vps-s%2B-2gb-1vcpu"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/ionos"
+    },
+    {
+      "slug": "linode",
+      "name": "Linode",
+      "logo": "/logos/linode.svg",
+      "logoBgColor": "#FFFFFF",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Paid overage",
+          "summary": "Linode bills excess monthly outbound transfer. Incoming traffic does not count toward the quota.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://techdocs.akamai.com/cloud-computing/docs/how-to-choose-a-compute-instance-plan"
+          ],
+          "transfer": {
+            "scope": "Linode",
+            "allowance": "Plan allowance",
+            "window": "Monthly",
+            "counted": "Outbound",
+            "pooling": "Unverified",
+            "consequence": "Excess traffic billed"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/linode#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "no",
+          "label": "Unsupported",
+          "summary": "Akamai staff say they cannot enable nested KVM on standard Linode instances. This applies to the shared CPU and Nanode plans listed here.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.akamai.com/cloud/community/questions/25027/kvm-not-available",
+            "https://www.akamai.com/cloud/community/questions/17491/how-do-i-enable-nested-virtualization-for-my-linode"
+          ],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/linode#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "yes",
+          "label": "Rescue Mode",
+          "summary": "Akamai documents writing a Linux installer ISO to a separate disk in Rescue Mode, booting an installer profile and completing the installation through Glish.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://techdocs.akamai.com/tutorials/docs/install-a-custom-distribution"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/linode#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Paid add-on",
+          "summary": "Linode’s optional Backups service keeps daily, weekly and biweekly recovery points. Automatic backups age out after 14 days.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://techdocs.akamai.com/cloud-computing/docs/backup-service"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/linode#automatic-backups"
+        },
+        "snapshots": {
+          "status": "conditional",
+          "label": "One manual slot",
+          "summary": "The Linode Backups service includes one manual snapshot alongside its three automatic copies. Enable the service before relying on that slot.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://techdocs.akamai.com/cloud-computing/docs/backup-service"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/linode#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 32,
+          "label": "32",
+          "planId": "linode-g6-standard-32",
+          "planName": "Linode 192GB",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/linode#plan-linode-g6-standard-32"
+        },
+        "ram": {
+          "value": 192,
+          "label": "192 GB",
+          "planId": "linode-g6-standard-32",
+          "planName": "Linode 192GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/linode#plan-linode-g6-standard-32"
+        },
+        "storage": {
+          "value": 3840,
+          "label": "3840 GB",
+          "planId": "linode-g6-standard-32",
+          "planName": "Linode 192GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/linode#plan-linode-g6-standard-32"
+        },
+        "transfer": {
+          "value": 20,
+          "label": "20 TB",
+          "planId": "linode-g6-standard-16",
+          "planName": "Linode 64GB",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/linode#plan-linode-g6-standard-16"
+        },
+        "speed": {
+          "value": 12000,
+          "label": "12 Gbps",
+          "planId": "linode-g6-standard-32",
+          "planName": "Linode 192GB",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/linode#plan-linode-g6-standard-32"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/linode"
+    },
+    {
+      "slug": "liquidweb",
+      "name": "Liquid Web",
+      "logo": "/logos/liquidweb.svg",
+      "logoBgColor": "#0e2c2e",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Paid overage",
+          "summary": "Liquid Web meters outbound Cloud VPS traffic and charges for overages. Incoming traffic is unrestricted. Customers can increase the quota in the portal.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.liquidweb.com/help-docs/hosting-services/cloud-vps/managing-bandwidth-for-your-cloud-vps/"
+          ],
+          "transfer": {
+            "scope": "Cloud VPS",
+            "allowance": "Plan allowance",
+            "window": "Unverified",
+            "counted": "Outbound",
+            "pooling": "Unverified",
+            "consequence": "Excess traffic billed"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/liquidweb#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/liquidweb#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/liquidweb#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Paid add-on",
+          "summary": "Daily cloud backups are an add-on for the self-managed Cloud VPS range. Managed packages may include different backup services.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.liquidweb.com/vps-hosting/cloud-vps/",
+            "https://www.liquidweb.com/help-docs/hosting-services/cloud-vps/cloud-vps-backups/creating-a-backup-of-your-cloud-vps/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/liquidweb#automatic-backups"
+        },
+        "snapshots": {
+          "status": "conditional",
+          "label": "Paid images",
+          "summary": "Cloud VPS users can create on-demand server images and restore them later. Storage is billed per GB at the rate in the portal.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.liquidweb.com/help-docs/hosting-services/cloud-vps/creating-a-cloud-vps-image/",
+            "https://www.liquidweb.com/help-docs/hosting-services/cloud-vps/restoring-a-cloud-vps-from-an-image/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/liquidweb#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 16,
+          "label": "16",
+          "planId": "liquidweb-cpu-32gb-16vcpu-400gb",
+          "planName": "CPU 32GB",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/liquidweb#plan-liquidweb-cpu-32gb-16vcpu-400gb"
+        },
+        "ram": {
+          "value": 32,
+          "label": "32 GB",
+          "planId": "liquidweb-compute-32gb-8vcpu-640gb",
+          "planName": "Compute 32GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/liquidweb#plan-liquidweb-compute-32gb-8vcpu-640gb"
+        },
+        "storage": {
+          "value": 960,
+          "label": "960 GB",
+          "planId": "liquidweb-memory-32gb-12vcpu-960gb",
+          "planName": "Memory 32GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/liquidweb#plan-liquidweb-memory-32gb-12vcpu-960gb"
+        },
+        "transfer": {
+          "value": 10,
+          "label": "10 TB",
+          "planId": "liquidweb-compute-32gb-8vcpu-640gb",
+          "planName": "Compute 32GB",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/liquidweb#plan-liquidweb-compute-32gb-8vcpu-640gb"
+        },
+        "speed": {
+          "value": 10000,
+          "label": "10 Gbps",
+          "planId": "liquidweb-compute-2gb-1vcpu-60gb",
+          "planName": "Compute 2GB",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/liquidweb#plan-liquidweb-compute-2gb-1vcpu-60gb"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/liquidweb"
+    },
+    {
+      "slug": "namecheap",
+      "name": "Namecheap",
+      "logo": "/logos/namecheap.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Suspension",
+          "summary": "Namecheap suspends VPS accounts that reach the monthly traffic limit until the next month starts. Spark includes 1,000 GB. Billing can add up to 1 TB at $10 per 100 GB per month.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.namecheap.com/legal/hosting/aup/",
+            "https://www.namecheap.com/hosting/vps/",
+            "https://www.namecheap.com/support/knowledgebase/article.aspx/9215/48/how-to-upgrade-rambandwidthdisk-space-on-a-vpsdedicated-server/"
+          ],
+          "transfer": {
+            "scope": "VPS",
+            "allowance": "Plan allowance",
+            "window": "Calendar month",
+            "counted": "Unverified",
+            "pooling": "Unverified",
+            "consequence": "Suspended until next month"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/namecheap#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/namecheap#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/namecheap#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "No guarantee",
+          "summary": "Namecheap does not guarantee backup availability on User-Responsible and Basic VPS management. Complete management has a separate backup policy.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.namecheap.com/support/knowledgebase/article.aspx/512/48/do-you-perform-data-backups-for-vps-users/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/namecheap#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/namecheap#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 12,
+          "label": "12",
+          "planId": "namecheap-hypernova",
+          "planName": "Hypernova",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/namecheap#plan-namecheap-hypernova"
+        },
+        "ram": {
+          "value": 24,
+          "label": "24 GB",
+          "planId": "namecheap-hypernova",
+          "planName": "Hypernova",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/namecheap#plan-namecheap-hypernova"
+        },
+        "storage": {
+          "value": 500,
+          "label": "500 GB",
+          "planId": "namecheap-hypernova",
+          "planName": "Hypernova",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/namecheap#plan-namecheap-hypernova"
+        },
+        "transfer": {
+          "value": 10,
+          "label": "10 TB",
+          "planId": "namecheap-hypernova",
+          "planName": "Hypernova",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/namecheap#plan-namecheap-hypernova"
+        },
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/namecheap"
+    },
+    {
+      "slug": "netcup",
+      "name": "netcup",
+      "logo": "/logos/netcup.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "yes",
+          "label": "Then 200 Mbps",
+          "summary": "On the EU VPS 500 G12.5, traffic above 2 TB over the preceding 24 hours triggers a 200 Mbps cap. The cap lifts when usage falls below the threshold.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.netcup.com/en/server/vps/vps-500-g12.5-iv-24m-eu"
+          ],
+          "transfer": {
+            "scope": "EU VPS 500 G12.5",
+            "allowance": "2 TB",
+            "window": "Rolling 24 hours",
+            "counted": "Unverified",
+            "pooling": "Unverified",
+            "consequence": "200 Mbps until usage falls below 2 TB"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/netcup#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "no",
+          "label": "Unavailable",
+          "summary": "netcup disables the SVM flag for stability and security and says it cannot be enabled for nested VMs.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.netcup.com/en/helpcenter/documentation/server"
+          ],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/netcup#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "yes",
+          "label": "Upload in SCP",
+          "summary": "Upload a custom ISO in netcup’s Server Control Panel and attach it to the virtual DVD drive to boot the installer.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.netcup.com/en/helpcenter/documentation/server/media"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/netcup#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Paid add-on",
+          "summary": "The automatic backup add-on costs extra per disk. It runs daily on separate hardware and keeps the seven latest copies for self-service restore.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.netcup.com/en/storage-and-backup-solutions/automatic-backups"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/netcup#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "Detach ISO first",
+          "summary": "Netcup supports server snapshots in its control panel. Detach virtual CDs and DVDs before you create one.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.netcup.com/en/helpcenter/documentation/server/media"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/netcup#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 24,
+          "label": "24",
+          "planId": "netcup-rs-16000",
+          "planName": "RS 16000 G12.5",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/netcup#plan-netcup-rs-16000"
+        },
+        "ram": {
+          "value": 128,
+          "label": "128 GB",
+          "planId": "netcup-rs-16000",
+          "planName": "RS 16000 G12.5",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/netcup#plan-netcup-rs-16000"
+        },
+        "storage": {
+          "value": 2048,
+          "label": "2048 GB",
+          "planId": "netcup-rs-16000",
+          "planName": "RS 16000 G12.5",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/netcup#plan-netcup-rs-16000"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "netcup-vps-500",
+          "planName": "VPS 500 G12.5",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/netcup#plan-netcup-vps-500"
+        },
+        "speed": {
+          "value": 2500,
+          "label": "2.5 Gbps",
+          "planId": "netcup-vps-500",
+          "planName": "VPS 500 G12.5",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/netcup#plan-netcup-vps-500"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/netcup"
+    },
+    {
+      "slug": "oracle-cloud",
+      "name": "Oracle Cloud",
+      "logo": "/logos/oracle.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "10 TB free",
+          "summary": "OCI public internet egress includes 10 TB per month at no charge, followed by paid transfer rates. FastConnect uses separate pricing.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.oracle.com/cloud/networking/"
+          ],
+          "transfer": {
+            "scope": "OCI public internet",
+            "allowance": "10 TB",
+            "window": "Monthly",
+            "counted": "Internet egress",
+            "pooling": "Unverified",
+            "consequence": "Paid transfer beyond 10 TB"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/oracle-cloud#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "conditional",
+          "label": "Select shapes",
+          "summary": "OCI permits nested VMs on select shapes and tenancies. Oracle tested Firecracker on E5 Flex and requires access to /dev/kvm inside the guest.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://blogs.oracle.com/cloud-infrastructure/firecracker-oci-vm-vs-bm"
+          ],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/oracle-cloud#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/oracle-cloud#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "conditional",
+          "label": "Assign a policy",
+          "summary": "Assign a backup policy to schedule boot-volume backups. Always Free covers five backups across boot and block volumes combined in the home region. Additional backups incur Object Storage charges. The allowance does not enable a schedule automatically.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/bootvolumebackups.htm",
+            "https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-bv-volume-backup-policy-assignment.htm",
+            "https://www.oracle.com/cloud/storage/block-volumes/faq/",
+            "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/oracle-cloud#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "Manual backup",
+          "summary": "Oracle Cloud lets you back up a boot volume by hand while the instance runs. Manual backups do not expire.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/bootvolumebackups.htm"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/oracle-cloud#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 8,
+          "label": "8",
+          "planId": "oracle-a1-8ocpu-48gb",
+          "planName": "Ampere A1 Flex (Arm) 8 OCPU / 48 GB",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/oracle-cloud#plan-oracle-a1-8ocpu-48gb"
+        },
+        "ram": {
+          "value": 64,
+          "label": "64 GB",
+          "planId": "oracle-e5-4ocpu-64gb",
+          "planName": "AMD E5 Flex 4 OCPU / 64 GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/oracle-cloud#plan-oracle-e5-4ocpu-64gb"
+        },
+        "storage": {
+          "value": 50,
+          "label": "50 GB",
+          "planId": "oracle-a1-1ocpu-6gb",
+          "planName": "Ampere A1 Flex (Arm) 1 OCPU / 6 GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/oracle-cloud#plan-oracle-a1-1ocpu-6gb"
+        },
+        "transfer": {
+          "value": 10,
+          "label": "10 TB",
+          "planId": "oracle-a1-1ocpu-6gb",
+          "planName": "Ampere A1 Flex (Arm) 1 OCPU / 6 GB",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/oracle-cloud#plan-oracle-a1-1ocpu-6gb"
+        },
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/oracle-cloud"
+    },
+    {
+      "slug": "ovhcloud",
+      "product": "VPS · Regional terms",
+      "facts": {
+        "network-transfer": {
+          "status": "yes",
+          "label": "APAC · 10 Mbps",
+          "summary": "OVHcloud caps speed at 10 Mbps after 500 GB on VPS-1, 1 TB on VPS-2 and VPS-3, or 3 TB on VPS-4. These monthly quotas apply in Singapore, Sydney and Mumbai.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.ovhcloud.com/asia/vps/vps-singapore/"
+          ],
+          "transfer": {
+            "scope": "VPS-1 to VPS-4 · Singapore, Sydney, Mumbai",
+            "allowance": "500 GB / 1 TB / 1 TB / 3 TB",
+            "window": "Monthly",
+            "counted": "Traffic",
+            "pooling": "Per VPS",
+            "consequence": "10 Mbps after quota"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/ovhcloud#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Nested VM support has not been verified for OVHcloud’s Asia-Pacific VPS range. Check the exact VPS family with support.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/ovhcloud#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm installer support on this VPS line before choosing it. Bare metal installation options do not establish VPS support.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/ovhcloud#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "yes",
+          "label": "Weekly",
+          "summary": "OVHcloud includes automatic weekly backups on its current VPS range. The German, Canadian and US offers all list weekly backups. Check retention and paid daily options for your region.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.ovhcloud.com/en/vps/",
+            "https://www.ovhcloud.com/de/vps/",
+            "https://www.ovhcloud.com/en-ca/vps/",
+            "https://us.ovhcloud.com/vps/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/ovhcloud#automatic-backups"
+        },
+        "snapshots": {
+          "status": "conditional",
+          "label": "One paid slot",
+          "summary": "OVHcloud sells a VPS snapshot option with one active snapshot per server. Taking a new snapshot replaces the previous copy.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.ovhcloud.com/en/vps/vps-snapshot/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/ovhcloud#snapshots"
+        }
+      },
+      "name": "OVHcloud",
+      "logo": "/logos/ovhcloud.svg",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 8,
+          "label": "8",
+          "planId": "ovhcloud-vps-4",
+          "planName": "VPS-4",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/ovhcloud#plan-ovhcloud-vps-4"
+        },
+        "ram": {
+          "value": 24,
+          "label": "24 GB",
+          "planId": "ovhcloud-vps-4",
+          "planName": "VPS-4",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/ovhcloud#plan-ovhcloud-vps-4"
+        },
+        "storage": {
+          "value": 200,
+          "label": "200 GB",
+          "planId": "ovhcloud-vps-4",
+          "planName": "VPS-4",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/ovhcloud#plan-ovhcloud-vps-4"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "ovhcloud-vps-1",
+          "planName": "VPS-1",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/ovhcloud#plan-ovhcloud-vps-1"
+        },
+        "speed": {
+          "value": 3000,
+          "label": "3 Gbps",
+          "planId": "ovhcloud-vps-4",
+          "planName": "VPS-4",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/ovhcloud#plan-ovhcloud-vps-4"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/ovhcloud"
+    },
+    {
+      "slug": "racknerd",
+      "name": "RackNerd",
+      "logo": "/logos/racknerd.png",
+      "logoBgColor": "#000",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Suspension",
+          "summary": "RackNerd representative dustinc says the 7 TB VPS counts both directions, issues alerts at 90% and 95%, then suspends at 100%. The counter resets on the first of the month. Staff replies differ on the reset time zone.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://lowendtalk.com/discussion/221872/giveaway-by-adminbolt-racknerd-100x-free-vps-for-a-year-20x-lifetime-licenses-lets-talk/p17",
+            "https://lowendtalk.com/discussion/185231/easter-deals-new-inventory-new-deals-excellent-pricing-fantastic-support/p30"
+          ],
+          "transfer": {
+            "scope": "7 TB VPS",
+            "allowance": "7 TB",
+            "window": "Calendar month",
+            "counted": "Inbound and outbound",
+            "pooling": "Unverified",
+            "consequence": "Suspension at 100%"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/racknerd#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "conditional",
+          "label": "Written approval",
+          "summary": "RackNerd prohibits nested VMs on KVM VPS unless it gives written approval. Even with approval, it does not guarantee access to VT-x or AMD-V.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://racknerd.com/terms-of-service"
+          ],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/racknerd#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "conditional",
+          "label": "By ticket",
+          "summary": "RackNerd installs a custom ISO on request through a support ticket. Its VPS specials also include an HTML5 VNC console.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.racknerd.com/specials/"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/racknerd#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Unavailable",
+          "summary": "VPS plans exclude managed backups by default. Customers need a separate service or written agreement.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://racknerd.com/terms-of-service"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/racknerd#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/racknerd#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 7,
+          "label": "7",
+          "planId": "racknerd-8-gb-kvm-vps",
+          "planName": "8 GB KVM VPS",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/racknerd#plan-racknerd-8-gb-kvm-vps"
+        },
+        "ram": {
+          "value": 8,
+          "label": "8 GB",
+          "planId": "racknerd-8-gb-kvm-vps",
+          "planName": "8 GB KVM VPS",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/racknerd#plan-racknerd-8-gb-kvm-vps"
+        },
+        "storage": {
+          "value": 150,
+          "label": "150 GB",
+          "planId": "racknerd-8-gb-kvm-vps",
+          "planName": "8 GB KVM VPS",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/racknerd#plan-racknerd-8-gb-kvm-vps"
+        },
+        "transfer": {
+          "value": 20,
+          "label": "20 TB",
+          "planId": "racknerd-8-gb-kvm-vps",
+          "planName": "8 GB KVM VPS",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/racknerd#plan-racknerd-8-gb-kvm-vps"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "racknerd-1-gb-kvm-vps",
+          "planName": "1 GB KVM VPS",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/racknerd#plan-racknerd-1-gb-kvm-vps"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/racknerd"
+    },
+    {
+      "slug": "raff",
+      "name": "Raff Technologies",
+      "logo": "/logos/raff.png",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Unmetered",
+          "summary": "Raff lists unmetered bandwidth with no egress fees on every Linux VM plan.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://rafftechnologies.com/products/linux-vm"
+          ],
+          "transfer": {
+            "scope": "Linux VM",
+            "allowance": "Unmetered",
+            "window": "No fixed quota",
+            "counted": "Not metered",
+            "pooling": "Unverified",
+            "consequence": "No volume overage"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/raff#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/raff#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "yes",
+          "label": "ISO upload",
+          "summary": "Raff offers custom ISO uploads during VM operating system selection.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://rafftechnologies.com/products/raff-vm"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/raff#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "conditional",
+          "label": "Shared storage",
+          "summary": "Customers can schedule daily or weekly backups. Backups and snapshots share an included storage pool. Extra storage is billed separately.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://docs.rafftechnologies.com/products/build/virtual-machines/quickstart-guides/enable-backups",
+            "https://rafftechnologies.com/faq"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/raff#automatic-backups"
+        },
+        "snapshots": {
+          "status": "conditional",
+          "label": "Free up to 50 GB",
+          "summary": "Raff includes a storage pool for backups and snapshots that grows with each VM, free up to 50 GB. Check the cost beyond that pool.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://rafftechnologies.com/products/linux-vm"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/raff#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 16,
+          "label": "16",
+          "planId": "raff-co-16vcpu-32gb-160gb",
+          "planName": "Cost-Optimized 16 vCPU / 32 GB",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/raff#plan-raff-co-16vcpu-32gb-160gb"
+        },
+        "ram": {
+          "value": 32,
+          "label": "32 GB",
+          "planId": "raff-co-8vcpu-32gb-120gb",
+          "planName": "Cost-Optimized 8 vCPU / 32 GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/raff#plan-raff-co-8vcpu-32gb-120gb"
+        },
+        "storage": {
+          "value": 360,
+          "label": "360 GB",
+          "planId": "raff-cpu-16vcpu-32gb-360gb",
+          "planName": "CPU-Optimized 16 vCPU / 32 GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/raff#plan-raff-cpu-16vcpu-32gb-360gb"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "raff-co-1vcpu-2gb-25gb",
+          "planName": "Cost-Optimized 1 vCPU / 2 GB",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/raff#plan-raff-co-1vcpu-2gb-25gb"
+        },
+        "speed": {
+          "value": 3000,
+          "label": "3 Gbps",
+          "planId": "raff-gp-1vcpu-1gb-25gb",
+          "planName": "General Purpose 1 vCPU / 1 GB",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/raff#plan-raff-gp-1vcpu-1gb-25gb"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/raff"
+    },
+    {
+      "slug": "rosehosting",
+      "name": "RoseHosting",
+      "logo": "/logos/rosehosting.webp",
+      "product": "Managed Linux VPS",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Unmetered",
+          "summary": "Managed Linux VPS transfer is unmetered and unthrottled. RoseHosting may refuse service for excessive use compared with similar accounts.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.rosehosting.com/linux-vps-hosting/",
+            "https://www.rosehosting.com/legal/acceptable-use-policy/"
+          ],
+          "transfer": {
+            "scope": "Managed Linux VPS",
+            "allowance": "Unmetered",
+            "window": "No fixed quota",
+            "counted": "Not metered",
+            "pooling": "Unverified",
+            "consequence": "Possible refusal for excessive usage"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/rosehosting#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/rosehosting#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/rosehosting#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "yes",
+          "label": "Included",
+          "summary": "RoseHosting · Managed Linux VPS. Full offsite backup every week; daily backups cost extra.",
+          "sources": [
+            "https://www.rosehosting.com/linux-vps-hosting/"
+          ],
+          "checkedAt": "2026-12-09",
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/rosehosting#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/rosehosting#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 12,
+          "label": "12",
+          "planId": "rosehosting-32gb-12cpu-300gb",
+          "planName": "NVME 32 vps",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/rosehosting#plan-rosehosting-32gb-12cpu-300gb"
+        },
+        "ram": {
+          "value": 64,
+          "label": "64 GB",
+          "planId": "rosehosting-64gb-12cpu-400gb",
+          "planName": "NVME 64 vps",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/rosehosting#plan-rosehosting-64gb-12cpu-400gb"
+        },
+        "storage": {
+          "value": 400,
+          "label": "400 GB",
+          "planId": "rosehosting-64gb-12cpu-400gb",
+          "planName": "NVME 64 vps",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/rosehosting#plan-rosehosting-64gb-12cpu-400gb"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "rosehosting-2gb-2cpu-50gb",
+          "planName": "NVME 2 vps",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/rosehosting#plan-rosehosting-2gb-2cpu-50gb"
+        },
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/rosehosting"
+    },
+    {
+      "slug": "scalahosting",
+      "name": "ScalaHosting",
+      "logo": "/logos/scalahosting.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Unmetered",
+          "summary": "ScalaHosting describes data transfer as unmetered across its cloud VPS plans.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.scalahosting.com/blog/best-woocommerce-hosting/"
+          ],
+          "transfer": {
+            "scope": "Cloud VPS",
+            "allowance": "Unmetered",
+            "window": "No fixed quota",
+            "counted": "Not metered",
+            "pooling": "Unverified",
+            "consequence": "No volume overage"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/scalahosting#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/scalahosting#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/scalahosting#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "yes",
+          "label": "Daily",
+          "summary": "ScalaHosting includes a full daily server backup on all four self-managed Config tiers under Free Snapshots.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.scalahosting.com/cloud-vps-hosting.html"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/scalahosting#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "Free",
+          "summary": "ScalaHosting lists free snapshots with its self-managed VPS configurations. Confirm how many you can keep and for how long.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.scalahosting.com/cloud-vps-hosting.html"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/scalahosting#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 16,
+          "label": "16",
+          "planId": "scalahosting-build-4",
+          "planName": "Config #4",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/scalahosting#plan-scalahosting-build-4"
+        },
+        "ram": {
+          "value": 32,
+          "label": "32 GB",
+          "planId": "scalahosting-build-4",
+          "planName": "Config #4",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/scalahosting#plan-scalahosting-build-4"
+        },
+        "storage": {
+          "value": 240,
+          "label": "240 GB",
+          "planId": "scalahosting-build-4",
+          "planName": "Config #4",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/scalahosting#plan-scalahosting-build-4"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "scalahosting-build-1",
+          "planName": "Config #1",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/scalahosting#plan-scalahosting-build-1"
+        },
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/scalahosting"
+    },
+    {
+      "slug": "scaleway",
+      "name": "Scaleway",
+      "logo": "/logos/scaleway.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "catalog",
+          "label": "Unmetered",
+          "summary": "VPS Scouter lists 42 plans for Scaleway. Monthly transfer · Unmetered. Confirm any overage fees or throttling with Scaleway.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://vpsscouter.com/data/vps-prices.json"
+          ],
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/scaleway#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/scaleway#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/scaleway#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "User configured",
+          "summary": "Scaleway assigns Instance backup and snapshot configuration and management to the customer. Users must initiate restores.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.scaleway.com/en/docs/instances/reference-content/instances-shared-responsibility-model/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/scaleway#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "Per volume",
+          "summary": "Scaleway lets you take a snapshot of an Instance volume. Select an image when you need to capture all volumes together.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.scaleway.com/en/docs/instances/how-to/manage-storage/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/scaleway#snapshots"
+        }
+      },
+      "planSummary": "42 plans · 1–64 vCPU · 1–256 GB RAM · 20–200 GB disk",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 64,
+          "label": "64",
+          "planId": "scaleway-pop2-64c-256g",
+          "planName": "Production-Optimized POP2-64C-256G",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/scaleway#plan-scaleway-pop2-64c-256g"
+        },
+        "ram": {
+          "value": 256,
+          "label": "256 GB",
+          "planId": "scaleway-pop2-64c-256g",
+          "planName": "Production-Optimized POP2-64C-256G",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/scaleway#plan-scaleway-pop2-64c-256g"
+        },
+        "storage": {
+          "value": 200,
+          "label": "200 GB",
+          "planId": "scaleway-basic3-x6c-24g",
+          "planName": "Cost-Optimized BASIC3-X6C-24G",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/scaleway#plan-scaleway-basic3-x6c-24g"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "scaleway-basic3-x2c-4g",
+          "planName": "Cost-Optimized BASIC3-X2C-4G",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/scaleway#plan-scaleway-basic3-x2c-4g"
+        },
+        "speed": {
+          "value": 12800,
+          "label": "12.8 Gbps",
+          "planId": "scaleway-pop2-64c-256g",
+          "planName": "Production-Optimized POP2-64C-256G",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/scaleway#plan-scaleway-pop2-64c-256g"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/scaleway"
+    },
+    {
+      "slug": "siteground",
+      "name": "SiteGround",
+      "logo": "/logos/siteground.svg",
+      "product": "Cloud Hosting",
+      "facts": {
+        "network-transfer": {
+          "status": "catalog",
+          "label": "5 TB",
+          "summary": "VPS Scouter lists one plan for SiteGround. Monthly transfer · 5 TB. Confirm any overage fees or throttling with SiteGround.",
+          "checkedAt": "2026-12-26",
+          "sources": [
+            "https://vpsscouter.com/data/vps-prices.json"
+          ],
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/siteground#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/siteground#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/siteground#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "yes",
+          "label": "Included",
+          "summary": "SiteGround · Cloud Hosting. Automated daily backups, kept for 7 days.",
+          "sources": [
+            "https://world.siteground.com/cloud-hosting.htm"
+          ],
+          "checkedAt": "2026-12-09",
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/siteground#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/siteground#snapshots"
+        }
+      },
+      "planSummary": "1 plan · 4 vCPU · 8 GB RAM · 40 GB disk",
+      "hardware": {
+        "asOf": "2026-12-26",
+        "previous": true,
+        "cpu": {
+          "value": 4,
+          "label": "4",
+          "planId": "siteground-jump-start",
+          "planName": "Jump Start",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/siteground#plan-siteground-jump-start"
+        },
+        "ram": {
+          "value": 8,
+          "label": "8 GB",
+          "planId": "siteground-jump-start",
+          "planName": "Jump Start",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/siteground#plan-siteground-jump-start"
+        },
+        "storage": {
+          "value": 40,
+          "label": "40 GB",
+          "planId": "siteground-jump-start",
+          "planName": "Jump Start",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/siteground#plan-siteground-jump-start"
+        },
+        "transfer": {
+          "value": 5,
+          "label": "5 TB",
+          "planId": "siteground-jump-start",
+          "planName": "Jump Start",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/siteground#plan-siteground-jump-start"
+        },
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/siteground"
+    },
+    {
+      "slug": "stablehost",
+      "name": "StableHost",
+      "logo": "/logos/stablehost.png",
+      "logoBgColor": "#012c3f",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "catalog",
+          "label": "2–16 TB",
+          "summary": "VPS Scouter lists 5 plans for StableHost. Monthly transfer · 2–16 TB. Confirm any overage fees or throttling with StableHost.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://vpsscouter.com/data/vps-prices.json"
+          ],
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/stablehost#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/stablehost#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/stablehost#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm the backup schedule, retention and any extra charge.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/stablehost#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/stablehost#snapshots"
+        }
+      },
+      "planSummary": "5 plans · 1–8 vCPU · 1–16 GB RAM · 40–300 GB disk",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 8,
+          "label": "8",
+          "planId": "stablehost-vz-16gb",
+          "planName": "VZ 16GB",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/stablehost#plan-stablehost-vz-16gb"
+        },
+        "ram": {
+          "value": 16,
+          "label": "16 GB",
+          "planId": "stablehost-vz-16gb",
+          "planName": "VZ 16GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/stablehost#plan-stablehost-vz-16gb"
+        },
+        "storage": {
+          "value": 300,
+          "label": "300 GB",
+          "planId": "stablehost-vz-16gb",
+          "planName": "VZ 16GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/stablehost#plan-stablehost-vz-16gb"
+        },
+        "transfer": {
+          "value": 16,
+          "label": "16 TB",
+          "planId": "stablehost-vz-16gb",
+          "planName": "VZ 16GB",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/stablehost#plan-stablehost-vz-16gb"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "stablehost-vz-1gb",
+          "planName": "VZ 1GB",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/stablehost#plan-stablehost-vz-1gb"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/stablehost"
+    },
+    {
+      "slug": "supporthost",
+      "name": "SupportHost",
+      "logo": "/logos/supporthost.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "catalog",
+          "label": "20 TB",
+          "summary": "VPS Scouter lists 4 plans for SupportHost. Monthly transfer · 20 TB. Confirm any overage fees or throttling with SupportHost.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://vpsscouter.com/data/vps-prices.json"
+          ],
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/supporthost#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/supporthost#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether you can boot a custom ISO on the chosen plan.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/supporthost#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Customer managed",
+          "summary": "Customers manage backups on unmanaged Cloud 0–3 plans. Daily snapshots with seven days of retention apply to managed VPS plans.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://supporthost.com/unmanaged-vps-cloud/",
+            "https://supporthost.com/it/sicurezza/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/supporthost#automatic-backups"
+        },
+        "snapshots": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Confirm how many manual snapshots you can create and how long they last.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/supporthost#snapshots"
+        }
+      },
+      "planSummary": "4 plans · 2–16 vCPU · 4–32 GB RAM · 40–320 GB disk",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 16,
+          "label": "16",
+          "planId": "supporthost-cloud-3-unmanaged",
+          "planName": "Cloud 3 UnManaged",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/supporthost#plan-supporthost-cloud-3-unmanaged"
+        },
+        "ram": {
+          "value": 32,
+          "label": "32 GB",
+          "planId": "supporthost-cloud-3-unmanaged",
+          "planName": "Cloud 3 UnManaged",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/supporthost#plan-supporthost-cloud-3-unmanaged"
+        },
+        "storage": {
+          "value": 320,
+          "label": "320 GB",
+          "planId": "supporthost-cloud-3-unmanaged",
+          "planName": "Cloud 3 UnManaged",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/supporthost#plan-supporthost-cloud-3-unmanaged"
+        },
+        "transfer": {
+          "value": 20,
+          "label": "20 TB",
+          "planId": "supporthost-cloud-0-unmanaged",
+          "planName": "Cloud 0 UnManaged",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/supporthost#plan-supporthost-cloud-0-unmanaged"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "supporthost-cloud-0-unmanaged",
+          "planName": "Cloud 0 UnManaged",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/supporthost#plan-supporthost-cloud-0-unmanaged"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/supporthost"
+    },
+    {
+      "slug": "time4vps",
+      "name": "Time4VPS",
+      "logo": "/logos/time4vps.png",
+      "logoBgColor": "#FFE3C4",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "yes",
+          "label": "10% of port speed",
+          "summary": "Exceeding the monthly allowance reduces port speed to one tenth until the next month, for example from 1 Gbps to 100 Mbps.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://help.time4vps.com/en/articles/315957-what-is-the-port-speed-of-my-vps"
+          ],
+          "transfer": {
+            "scope": "VPS",
+            "allowance": "Plan allowance",
+            "window": "Monthly",
+            "counted": "Unverified",
+            "pooling": "Unverified",
+            "consequence": "One tenth of port speed until next month"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/time4vps#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/time4vps#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "no",
+          "label": "Unavailable",
+          "summary": "Time4VPS says its virtualization platform prevents using customer OS images. Linux VPS users can request a missing OS version for review.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://help.time4vps.com/en/articles/315954-can-i-add-my-own-os-image"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/time4vps#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Optional extra",
+          "summary": "Time4VPS allows servers without the backup component. A one-time backup for these servers costs extra.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://help.time4vps.com/en/articles/580565-how-to-create-a-backup-without-the-backup-component"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/time4vps#automatic-backups"
+        },
+        "snapshots": {
+          "status": "conditional",
+          "label": "Paid restore point",
+          "summary": "Linux, Windows and Container VPS customers without the backup component can pay for a one-time restore point once per day. It can only be restored to the same VPS.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://help.time4vps.com/en/articles/751964-one-time-backups",
+            "https://help.time4vps.com/en/articles/580565-how-to-create-a-backup-without-the-backup-component"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/time4vps#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 3,
+          "label": "3",
+          "planId": "time4vps-linux-8",
+          "planName": "Linux 8",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/time4vps#plan-time4vps-linux-8"
+        },
+        "ram": {
+          "value": 8,
+          "label": "8 GB",
+          "planId": "time4vps-linux-8",
+          "planName": "Linux 8",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/time4vps#plan-time4vps-linux-8"
+        },
+        "storage": {
+          "value": 100,
+          "label": "100 GB",
+          "planId": "time4vps-linux-8",
+          "planName": "Linux 8",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/time4vps#plan-time4vps-linux-8"
+        },
+        "transfer": {
+          "value": 16,
+          "label": "16 TB",
+          "planId": "time4vps-linux-8",
+          "planName": "Linux 8",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/time4vps#plan-time4vps-linux-8"
+        },
+        "speed": {
+          "value": 100,
+          "label": "100 Mbps",
+          "planId": "time4vps-linux-1",
+          "planName": "Linux 1",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/time4vps#plan-time4vps-linux-1"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/time4vps"
+    },
+    {
+      "slug": "ultahost",
+      "name": "UltaHost",
+      "logo": "/logos/ultahost.webp",
+      "product": "Managed VPS",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "Fair use",
+          "summary": "Managed VPS plans have no fixed monthly traffic cap. UltaHost can temporarily throttle abusive use under its fair usage policy.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://ultahost.com/vps-hosting",
+            "https://ultahost.com/unlimited-bandwidth-policy"
+          ],
+          "transfer": {
+            "scope": "Managed VPS",
+            "allowance": "Unmetered",
+            "window": "No fixed quota",
+            "counted": "Not metered",
+            "pooling": "Unverified",
+            "consequence": "Possible fair-use throttling"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/ultahost#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/ultahost#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "yes",
+          "label": "Managed VPS",
+          "summary": "UltaHost lists custom ISO installation in the managed VPS control panel.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://ultahost.com/vps-hosting"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/ultahost#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "yes",
+          "label": "Included",
+          "summary": "UltaHost · Managed VPS. Free automatic weekly backups with up to five restore points and manual snapshots.",
+          "sources": [
+            "https://ultahost.com/vps-hosting"
+          ],
+          "checkedAt": "2026-12-27",
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/ultahost#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "Client Area",
+          "summary": "Create a manual VPS snapshot in the Client Area. Rolling back replaces the disk state and can discard later changes.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://ultahost.com/vps-hosting",
+            "https://ultahost.com/knowledge-base/web-hosting/vps-snapshots/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/ultahost#snapshots"
+        }
+      },
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 4,
+          "label": "4",
+          "planId": "ultahost-vps-enterprise",
+          "planName": "VPS Enterprise",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/ultahost#plan-ultahost-vps-enterprise"
+        },
+        "ram": {
+          "value": 6,
+          "label": "6 GB",
+          "planId": "ultahost-vps-enterprise",
+          "planName": "VPS Enterprise",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/ultahost#plan-ultahost-vps-enterprise"
+        },
+        "storage": {
+          "value": 100,
+          "label": "100 GB",
+          "planId": "ultahost-vps-enterprise",
+          "planName": "VPS Enterprise",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/ultahost#plan-ultahost-vps-enterprise"
+        },
+        "transfer": {
+          "value": null,
+          "label": "Unmetered",
+          "planId": "ultahost-vps-basic",
+          "planName": "VPS Basic",
+          "unit": "TB/month",
+          "unmetered": true,
+          "url": "https://vpslimits.com/providers/ultahost#plan-ultahost-vps-basic"
+        },
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/ultahost"
+    },
+    {
+      "slug": "upcloud",
+      "product": "Cloud Servers",
+      "facts": {
+        "network-transfer": {
+          "status": "yes",
+          "label": "May cap at 100 Mbps",
+          "summary": "UpCloud pools its fair transfer allowance across the account. After a warning it may reduce bandwidth to 100 Mbit/s without excess fees. Legacy Flexible plans have separate usage billing.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://upcloud.com/docs/products/networking/network-transfer/"
+          ],
+          "transfer": {
+            "scope": "Fair Transfer plans",
+            "allowance": "Based on resources",
+            "window": "Monthly, prorated",
+            "counted": "Public outbound",
+            "pooling": "Account",
+            "consequence": "Possible 100 Mbit/s cap"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/upcloud#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Nested virtualization has not been verified for UpCloud Cloud Servers. Ask about the chosen plan before deploying a hypervisor.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/upcloud#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "yes",
+          "label": "Storage import",
+          "summary": "UpCloud accepts ISO installation media through Storage Import. If the built-in CDROM library lacks the installer you need, import your own installation media.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://upcloud.com/docs/products/block-storage/storage-import/",
+            "https://upcloud.com/docs/products/cloud-servers/faq/"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/upcloud#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Paid plans",
+          "summary": "UpCloud offers scheduled backups at an extra charge. The Day plan replaces the previous copy every 24 hours. The Week plan retains seven daily copies.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://upcloud.com/docs/guides/deploy-server/"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/upcloud#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "Per disk",
+          "summary": "UpCloud’s on-demand backups are point-in-time snapshots of an individual storage device. Include each disk needed for recovery.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://upcloud.com/docs/products/block-storage/backups/"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/upcloud#snapshots"
+        }
+      },
+      "name": "UpCloud",
+      "logo": "/logos/upcloud.svg",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 80,
+          "label": "80",
+          "planId": "upcloud-premium-80cpu-512gb",
+          "planName": "Premium 80 CPU / 512 GB",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/upcloud#plan-upcloud-premium-80cpu-512gb"
+        },
+        "ram": {
+          "value": 512,
+          "label": "512 GB",
+          "planId": "upcloud-premium-80cpu-512gb",
+          "planName": "Premium 80 CPU / 512 GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/upcloud#plan-upcloud-premium-80cpu-512gb"
+        },
+        "storage": {
+          "value": 500,
+          "label": "500 GB",
+          "planId": "upcloud-premium-32cpu-128gb",
+          "planName": "Premium 32 CPU / 128 GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/upcloud#plan-upcloud-premium-32cpu-128gb"
+        },
+        "transfer": {
+          "value": 25.288767438848,
+          "label": "≈25.29 TB",
+          "planId": "upcloud-premium-80cpu-512gb",
+          "planName": "Premium 80 CPU / 512 GB",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/upcloud#plan-upcloud-premium-80cpu-512gb"
+        },
+        "speed": {
+          "value": 1000,
+          "label": "1 Gbps",
+          "planId": "upcloud-premium-1cpu-1gb",
+          "planName": "Premium 1 CPU / 1 GB",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/upcloud#plan-upcloud-premium-1cpu-1gb"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/upcloud"
+    },
+    {
+      "slug": "vpsbg",
+      "name": "VPSBG",
+      "logo": "/logos/vpsbg.svg",
+      "product": "VPS Scouter plans",
+      "facts": {
+        "network-transfer": {
+          "status": "catalog",
+          "label": "2–100 TB",
+          "summary": "VPS Scouter lists 30 plans for VPSBG. Monthly transfer · 2–100 TB. Confirm any overage fees or throttling with VPSBG.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://vpsscouter.com/data/vps-prices.json"
+          ],
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/vpsbg#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Ask whether the host exposes virtualization extensions to the guest.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/vpsbg#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "yes",
+          "label": "Import URL",
+          "summary": "VPSBG Cloud VPS accepts a custom ISO download link. The installer is separate from the preconfigured operating system templates.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://www.vpsbg.eu/cloud-vps"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/vpsbg#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "Paid weekly backups",
+          "summary": "Cloud VPS offers weekly automatic backups as a paid extra with three weeks of retention. The price list and setup guide disagree on the rate, so check the console quote. The free manual backup is separate.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.vpsbg.eu/cloud-vps",
+            "https://www.vpsbg.eu/pricing?category=addon",
+            "https://docs.vpsbg.eu/how-to-activate-automatic-backups-for-your-vpsbg-server"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/vpsbg#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "One free copy",
+          "summary": "Cloud VPS includes one free manual server backup. Taking a new point-in-time copy overwrites the previous one.",
+          "checkedAt": "2026-12-27",
+          "sources": [
+            "https://www.vpsbg.eu/cloud-vps",
+            "https://docs.vpsbg.eu/how-to-take-a-snapshot-of-your-vpsbg-server"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/vpsbg#snapshots"
+        }
+      },
+      "planSummary": "30 plans · 1–48 vCPU · 1–512 GB RAM · 25–4800 GB disk",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 48,
+          "label": "48",
+          "planId": "vpsbg-48vcpu-192gb-1200gb",
+          "planName": "Cloud VPS 48 vCPU / 192 GB",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/vpsbg#plan-vpsbg-48vcpu-192gb-1200gb"
+        },
+        "ram": {
+          "value": 512,
+          "label": "512 GB",
+          "planId": "vpsbg-32vcpu-512gb-1600gb",
+          "planName": "Cloud VPS 32 vCPU / 512 GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/vpsbg#plan-vpsbg-32vcpu-512gb-1600gb"
+        },
+        "storage": {
+          "value": 4800,
+          "label": "4800 GB",
+          "planId": "vpsbg-32vcpu-256gb-4800gb",
+          "planName": "Cloud VPS 32 vCPU / 256 GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/vpsbg#plan-vpsbg-32vcpu-256gb-4800gb"
+        },
+        "transfer": {
+          "value": 100,
+          "label": "100 TB",
+          "planId": "vpsbg-24vcpu-96gb-600gb",
+          "planName": "Cloud VPS 24 vCPU / 96 GB",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/vpsbg#plan-vpsbg-24vcpu-96gb-600gb"
+        },
+        "speed": {
+          "value": 8000,
+          "label": "8 Gbps",
+          "planId": "vpsbg-32vcpu-128gb-800gb",
+          "planName": "Cloud VPS 32 vCPU / 128 GB",
+          "unit": "Mbps",
+          "url": "https://vpslimits.com/providers/vpsbg#plan-vpsbg-32vcpu-128gb-800gb"
+        }
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/vpsbg"
+    },
+    {
+      "slug": "vultr",
+      "product": "Cloud Compute",
+      "facts": {
+        "network-transfer": {
+          "status": "no",
+          "label": "$0.01 / GB",
+          "summary": "Vultr bills outbound bandwidth above the plan allowance at $0.01 per GB. Check the Bandwidth Usage page for transfer across active instances.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.vultr.com/support/platform/billing/what-is-the-bandwidth-overage-rate"
+          ],
+          "transfer": {
+            "scope": "Cloud Compute",
+            "allowance": "Plan-specific",
+            "window": "Billing period",
+            "counted": "Outbound",
+            "pooling": "Unverified",
+            "consequence": "$0.01 per extra GB"
+          },
+          "predicate": "Slows after quota",
+          "url": "https://vpslimits.com/providers/vultr#network-transfer"
+        },
+        "nested-virtualization": {
+          "status": "unchecked",
+          "label": "Unchecked",
+          "summary": "Nested virtualization has not been confirmed for this Cloud Compute range. Check with Vultr before provisioning.",
+          "checkedAt": null,
+          "sources": [],
+          "predicate": "Run nested VMs",
+          "url": "https://vpslimits.com/providers/vultr#nested-virtualization"
+        },
+        "custom-iso": {
+          "status": "yes",
+          "label": "Public URL",
+          "summary": "Vultr downloads a custom ISO from a publicly accessible URL. Host the installer online before importing it. Local file uploads are unavailable.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.vultr.com/support/products/orchestration/isos/can-i-upload-an-iso-file-from-my-local-computer-to-vultr"
+          ],
+          "predicate": "Boot a custom ISO",
+          "url": "https://vpslimits.com/providers/vultr#custom-iso"
+        },
+        "automatic-backups": {
+          "status": "no",
+          "label": "+20%",
+          "summary": "Vultr adds 20% to the base instance price for automatic backups and keeps the two most recent copies. Schedules include daily, alternate days, weekly and monthly.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.vultr.com/vps-automatic-backups"
+          ],
+          "predicate": "Backups included",
+          "url": "https://vpslimits.com/providers/vultr#automatic-backups"
+        },
+        "snapshots": {
+          "status": "yes",
+          "label": "On demand",
+          "summary": "Vultr lets you capture a Cloud Compute instance manually. Snapshots do not run on the automatic backup schedule.",
+          "checkedAt": "2026-12-23",
+          "sources": [
+            "https://docs.vultr.com/products/storage/snapshots/provisioning"
+          ],
+          "predicate": "Take a snapshot",
+          "url": "https://vpslimits.com/providers/vultr#snapshots"
+        }
+      },
+      "name": "Vultr",
+      "logo": "/logos/vultr.svg",
+      "logoBgColor": "#021048",
+      "hardware": {
+        "asOf": "2026-12-27",
+        "previous": false,
+        "cpu": {
+          "value": 12,
+          "label": "12",
+          "planId": "vultr-hp-amd-24gb-12vcpu-500gb",
+          "planName": "High Performance AMD 12 vCPU / 24 GB",
+          "unit": "vCPU",
+          "url": "https://vpslimits.com/providers/vultr#plan-vultr-hp-amd-24gb-12vcpu-500gb"
+        },
+        "ram": {
+          "value": 24,
+          "label": "24 GB",
+          "planId": "vultr-hp-amd-24gb-12vcpu-500gb",
+          "planName": "High Performance AMD 12 vCPU / 24 GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/vultr#plan-vultr-hp-amd-24gb-12vcpu-500gb"
+        },
+        "storage": {
+          "value": 500,
+          "label": "500 GB",
+          "planId": "vultr-hp-amd-24gb-12vcpu-500gb",
+          "planName": "High Performance AMD 12 vCPU / 24 GB",
+          "unit": "GB",
+          "url": "https://vpslimits.com/providers/vultr#plan-vultr-hp-amd-24gb-12vcpu-500gb"
+        },
+        "transfer": {
+          "value": 12,
+          "label": "12 TB",
+          "planId": "vultr-hp-amd-24gb-12vcpu-500gb",
+          "planName": "High Performance AMD 12 vCPU / 24 GB",
+          "unit": "TB/month",
+          "url": "https://vpslimits.com/providers/vultr#plan-vultr-hp-amd-24gb-12vcpu-500gb"
+        },
+        "speed": null
+      },
+      "listed": true,
+      "url": "https://vpslimits.com/providers/vultr"
+    }
+  ]
+}
