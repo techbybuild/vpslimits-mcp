@@ -23,7 +23,7 @@ For a client that launches a local command, add this configuration.
   "mcpServers": {
     "vpslimits": {
       "command": "npx",
-      "args": ["-y", "@vpslimits/mcp"]
+      "args": ["-y", "https://github.com/techbybuild/vpslimits-mcp/releases/download/v1.0.0/vpslimits-mcp-1.0.0.tgz"]
     }
   }
 }
