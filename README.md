@@ -14,13 +14,13 @@ Built and maintained by [Tech by Build](https://techbybuild.com) in the Netherla
 
 ## Install the VPS Limits CLI
 
-Install from the [GitHub release](https://github.com/techbybuild/vpslimits-mcp/releases/tag/v1.0.0) using npm. The scoped names are not yet published on the npm registry.
+The [CLI](https://www.npmjs.com/package/@vpslimits/cli) and [MCP bridge](https://www.npmjs.com/package/@vpslimits/mcp) are available on npm. You can also install the archives from the [GitHub release](https://github.com/techbybuild/vpslimits-mcp/releases/tag/v1.0.0).
 
 Run the [CLI](cli/README.md) with Node.js 22 or later. Both packages have zero runtime dependencies.
 
 ```sh
-npx -y https://github.com/techbybuild/vpslimits-mcp/releases/download/v1.0.0/vpslimits-cli-1.0.0.tgz compare contabo hetzner
-npm install -g https://github.com/techbybuild/vpslimits-mcp/releases/download/v1.0.0/vpslimits-cli-1.0.0.tgz
+npx -y @vpslimits/cli compare contabo hetzner
+npm install -g @vpslimits/cli
 vpslimits topics
 vpslimits search --topic custom-iso --status yes
 vpslimits provider contabo --json | jq '.provider.facts.snapshots'
@@ -45,7 +45,7 @@ For clients that launch a process, use the [stdio bridge](mcp/README.md). It for
 ```json
 {
   "mcpServers": {
-    "vpslimits": { "command": "npx", "args": ["-y", "https://github.com/techbybuild/vpslimits-mcp/releases/download/v1.0.0/vpslimits-mcp-1.0.0.tgz"] }
+    "vpslimits": { "command": "npx", "args": ["-y", "@vpslimits/mcp"] }
   }
 }
 ```

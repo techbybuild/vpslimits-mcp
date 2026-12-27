@@ -9,13 +9,13 @@ Find VPS providers, compare hardware limits and check whether a plan allows snap
 ## Install & Quickstart
 
 ```sh
-npx -y https://github.com/techbybuild/vpslimits-mcp/releases/download/v1.0.0/vpslimits-cli-1.0.0.tgz compare contabo hetzner
+npx -y @vpslimits/cli compare contabo hetzner
 ```
 
 Or install globally.
 
 ```sh
-npm install -g https://github.com/techbybuild/vpslimits-mcp/releases/download/v1.0.0/vpslimits-cli-1.0.0.tgz
+npm install -g @vpslimits/cli
 vpslimits --help
 ```
 
