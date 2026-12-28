@@ -1,6 +1,6 @@
 {
   "name": "@vpslimits/mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "MCP stdio bridge for VPS Limits. Compare hardware ceilings, transfer policies, snapshots and backups.",
   "keywords": [

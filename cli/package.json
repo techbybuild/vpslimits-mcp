@@ -1,6 +1,6 @@
 {
   "name": "@vpslimits/cli",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Search and compare VPS hardware limits and provider policies from your terminal.",
   "keywords": [
