@@ -74,7 +74,7 @@ Search by name, slug or product with `q`. Page through results with `limit` (def
 
 ## Open Dataset — VPS Limits
 
-The [snapshot](data/vps-limits.json) includes hardware maxima, policy findings, provider sources and review dates. Run `node refresh-data.mjs` to replace it with a fresh export. See [policy changes](https://vpslimits.com/changes) and the [RSS feed](https://vpslimits.com/changes/feed.xml).
+The [snapshot](data/vps-limits.json) includes hardware maxima, policy verdicts, review dates and links to individual findings. Use the provider endpoint for the analysis and sources. Run `node refresh-data.mjs` to replace it with a fresh export. See [policy changes](https://vpslimits.com/changes) and the [RSS feed](https://vpslimits.com/changes/feed.xml).
 
 ## Usage Guidelines for AI Assistants
 
@@ -85,4 +85,6 @@ The [snapshot](data/vps-limits.json) includes hardware maxima, policy findings, 
 
 ## License
 
-Code is [MIT](LICENSE). Data is [CC BY 4.0](data/LICENSE.md). Credit Tech by Build and link to [VPS Limits](https://vpslimits.com).
+Code is [MIT](LICENSE). The verdict snapshot is [CC BY 4.0](data/LICENSE.md). Credit Tech by Build and link to [VPS Limits](https://vpslimits.com).
+
+Earlier CC BY releases keep their license. Tech by Build reserves rights in new audit text, evidence collections and detailed transfer analyses outside the snapshot. See the [reuse terms](https://vpslimits.com/terms).

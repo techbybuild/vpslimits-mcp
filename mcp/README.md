@@ -49,4 +49,6 @@ Cite the provider, product, review date and source. Keep conditional and uncheck
 
 ## License
 
-The package code is MIT. The VPS Limits dataset is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Tech by Build, link to [VPS Limits](https://vpslimits.com) and describe any changes.
+The package code is MIT. The downloadable verdict snapshot is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Tech by Build, link to [VPS Limits](https://vpslimits.com) and describe any changes.
+
+Earlier CC BY releases keep their license. Tech by Build reserves rights in new audit text, evidence collections and detailed transfer analyses outside the snapshot. See the [reuse terms](https://vpslimits.com/terms).

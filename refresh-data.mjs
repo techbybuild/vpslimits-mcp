@@ -10,6 +10,14 @@ if (
   data.providers.some((p) => !p.slug || !p.facts || !p.hardware)
 )
   throw new Error("Missing or fallback data");
+// Fail closed if an older deployment still returns full audits.
+for (const provider of data.providers) {
+  for (const { id } of data.topics) {
+    const fact = provider.facts[id];
+    if (!fact?.status || !fact.url || Object.keys(fact).some((key) => !["status", "label", "checkedAt", "predicate", "url"].includes(key)))
+      throw new Error("Expected policy verdicts only");
+  }
+}
 const file = new URL("./data/vps-limits.json", import.meta.url);
 const temp = new URL(file.href + ".tmp");
 await writeFile(temp, JSON.stringify(data, null, 2) + "\n");
